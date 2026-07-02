@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patria Paradise Villa — Luxury Coastal Investment · Sekotong, Lombok</title>
+<meta name="description" content="A master-planned luxury villa estate in Sekotong, West Lombok. Coastal living investment from IDR 8.5 Billion. Limited Founders Allocation.">
+<meta property="og:title" content="Patria Paradise Villa — Luxury Coastal Investment">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ivory:#F2EDE4;--ivory-d:#E8E1D4;--ivory-dd:#DDD5C5;
+  --stone:#C8BFB0;--taupe:#8B8578;--ink:#3A3730;--deep:#1C1C1A;
+  --gold:#C4A96B;--gold-l:#E2D0A0;--gold-dim:rgba(196,169,107,.15);
+  --white:#FDFAF5;
+  --serif:"Playfair Display",Georgia,serif;
+  --body:"EB Garamond",Georgia,serif;
+  --sans:"Jost","Helvetica Neue",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--deep)}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--ivory-d)}
+::-webkit-scrollbar-thumb{background:var(--stone)}
+a,button{cursor:pointer}
+
+/* PROGRESS BAR */
+#prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:999}
+#prog-f{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width .08s linear}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:1000;background:var(--deep);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .8s var(--ease)}
+.ld-word{font-family:var(--serif);font-size:clamp(20px,3vw,30px);color:var(--ivory);font-weight:400;letter-spacing:.06em;opacity:0;animation:fadeUp .8s .3s var(--ease) forwards}
+.ld-sub{font-family:var(--sans);font-size:10px;font-weight:200;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);opacity:0;animation:fadeUp .6s .8s var(--ease) forwards}
+.ld-bar{width:0;height:1px;background:var(--gold);animation:expand 1.2s 1.1s var(--ease) forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes expand{to{width:120px}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:28px 60px;transition:padding .5s var(--ease),background .5s,border-color .5s;border-bottom:1px solid transparent}
+nav.sc{padding:17px 60px;background:rgba(253,250,245,.97);backdrop-filter:blur(8px);border-bottom-color:var(--ivory-dd)}
+.nav-logo{font-family:var(--serif);font-size:16px;color:var(--ivory);text-decoration:none;letter-spacing:.04em;z-index:201;transition:color .4s;line-height:1.2}
+.nav-logo small{display:block;font-family:var(--sans);font-size:8px;font-weight:200;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+nav.sc .nav-logo{color:var(--deep)}
+nav.menu-open .nav-logo{color:var(--ivory)!important}
+.nav-r{display:flex;align-items:center;gap:36px;z-index:201}
+.nav-enq{font-family:var(--sans);font-size:10px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory);border:1px solid rgba(242,237,228,.4);padding:9px 20px;text-decoration:none;transition:all .3s}
+.nav-enq:hover{border-color:var(--gold);background:var(--gold);color:var(--deep)}
+nav.sc .nav-enq{color:var(--ink);border-color:rgba(58,55,48,.22)}
+nav.menu-open .nav-enq{color:var(--ivory)!important;border-color:rgba(242,237,228,.3)!important}
+.mbtn{background:none;border:none;display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:10px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory);transition:color .4s;padding:0}
+nav.sc .mbtn{color:var(--ink)}
+nav.menu-open .mbtn{color:var(--ivory)!important}
+.bgr{display:flex;flex-direction:column;gap:5px;width:22px}
+.bgr span{display:block;height:1px;background:currentColor;transition:transform .4s var(--ease),opacity .3s,width .4s}
+.bgr span:nth-child(2){width:14px}
+.bgr.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.bgr.open span:nth-child(2){opacity:0;width:22px}
+.bgr.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* FULLSCREEN MENU */
+#fmenu{position:fixed;inset:0;z-index:199;background:var(--deep);display:flex;align-items:flex-end;padding:100px 60px 70px;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+#fmenu.open{opacity:1;pointer-events:all}
+.fm-inner{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}
+.fm-links{list-style:none}
+.fm-links li{border-top:1px solid rgba(255,255,255,.07);overflow:hidden}
+.fm-links li:last-child{border-bottom:1px solid rgba(255,255,255,.07)}
+.fm-links a{display:flex;align-items:center;justify-content:space-between;font-family:var(--serif);font-size:clamp(26px,4vw,50px);color:var(--ivory);text-decoration:none;padding:14px 0;transform:translateY(100%);transition:transform .6s var(--ease),color .3s}
+.fm-links a:hover{color:var(--gold)}
+#fmenu.open .fm-links a{transform:none}
+#fmenu.open .fm-links li:nth-child(1) a{transition-delay:.04s}
+#fmenu.open .fm-links li:nth-child(2) a{transition-delay:.09s}
+#fmenu.open .fm-links li:nth-child(3) a{transition-delay:.14s}
+#fmenu.open .fm-links li:nth-child(4) a{transition-delay:.19s}
+#fmenu.open .fm-links li:nth-child(5) a{transition-delay:.24s}
+#fmenu.open .fm-links li:nth-child(6) a{transition-delay:.29s}
+.fm-num{font-family:var(--sans);font-size:11px;font-weight:200;color:var(--taupe)}
+.fm-aside{display:flex;flex-direction:column;justify-content:flex-end;gap:32px}
+.fm-lbl{font-family:var(--sans);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe);margin-bottom:8px}
+.fm-loc{font-family:var(--body);font-size:15px;font-style:italic;color:var(--stone);line-height:1.7}
+.fm-cta{display:inline-block;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory);border:1px solid var(--gold);padding:13px 26px;text-decoration:none;transition:background .3s,color .3s}
+.fm-cta:hover{background:var(--gold);color:var(--deep)}
+
+/* ══════════════════════════════════════
+   HERO SLIDESHOW — FULL CINEMATIC
+══════════════════════════════════════ */
+#hero{position:relative;height:100vh;min-height:600px;overflow:hidden}
+
+/* Each slide */
+.slide{position:absolute;inset:0;opacity:0;z-index:0;transition:opacity 1.8s var(--ease)}
+.slide.active{opacity:1;z-index:1}
+.slide.prev{opacity:0;z-index:0}
+
+/* Background layer with Ken Burns per slide */
+.slide-bg{position:absolute;inset:-8%;transform:scale(1.08);transition:transform 9s ease-out}
+.slide.active .slide-bg{transform:scale(1)}
+
+/* Slide 1 — Deep ocean dusk */
+.s1 .slide-bg{background:
+  radial-gradient(ellipse 80% 60% at 65% 55%,rgba(42,74,78,.75) 0%,transparent 55%),
+  radial-gradient(ellipse 50% 40% at 15% 75%,rgba(196,169,107,.1) 0%,transparent 50%),
+  linear-gradient(175deg,#0c1618 0%,#112224 30%,#1a2c30 55%,#0c1416 100%)}
+
+/* Slide 2 — Golden hour hillside */
+.s2 .slide-bg{background:
+  radial-gradient(ellipse 90% 50% at 50% 38%,rgba(196,169,107,.25) 0%,transparent 55%),
+  radial-gradient(ellipse 60% 70% at 82% 72%,rgba(42,74,78,.4) 0%,transparent 55%),
+  linear-gradient(160deg,#1c1410 0%,#241a0c 35%,#1e1c12 70%,#141210 100%)}
+
+/* Slide 3 — Moonrise coastal */
+.s3 .slide-bg{background:
+  radial-gradient(ellipse 50% 40% at 28% 48%,rgba(196,169,107,.07) 0%,transparent 55%),
+  radial-gradient(ellipse 80% 60% at 72% 32%,rgba(200,191,176,.05) 0%,transparent 60%),
+  linear-gradient(145deg,#0c1216 0%,#121820 40%,#0e1420 70%,#0a0e12 100%)}
+
+/* Slide 4 — Tropical noon */
+.s4 .slide-bg{background:
+  radial-gradient(ellipse 70% 55% at 45% 60%,rgba(42,74,78,.5) 0%,transparent 60%),
+  radial-gradient(ellipse 50% 35% at 75% 25%,rgba(196,169,107,.12) 0%,transparent 50%),
+  linear-gradient(155deg,#0e1a18 0%,#142420 45%,#0e1a1c 80%,#0a1210 100%)}
+
+/* Slide 5 — Starlit estate */
+.s5 .slide-bg{background:
+  radial-gradient(ellipse 90% 70% at 50% 50%,rgba(28,28,26,.3) 0%,transparent 70%),
+  radial-gradient(ellipse 40% 30% at 60% 30%,rgba(196,169,107,.08) 0%,transparent 50%),
+  linear-gradient(180deg,#080c10 0%,#0c1018 40%,#101420 80%,#080c10 100%)}
+
+/* Overlay gradient always */
+.slide-overlay{position:absolute;inset:0;background:
+  linear-gradient(to bottom,rgba(8,8,6,.12) 0%,rgba(8,8,6,0) 25%,rgba(8,8,6,0) 55%,rgba(8,8,6,.7) 100%),
+  linear-gradient(to right,rgba(8,8,6,.15) 0%,transparent 40%)}
+
+/* Top vignette */
+.slide-top{position:absolute;top:0;left:0;right:0;height:120px;background:linear-gradient(180deg,rgba(8,8,6,.4),transparent);pointer-events:none}
+
+/* Grain texture */
+.slide-grain{position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  background-size:200px}
+
+/* SVG scene layer per slide */
+.slide-scene{position:absolute;inset:0;pointer-events:none}
+.slide-scene svg{width:100%;height:100%;position:absolute;inset:0}
+
+/* Horizon shimmer line */
+.slide-horizon{position:absolute;left:0;right:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(196,169,107,.25),rgba(196,169,107,.4),rgba(196,169,107,.25),transparent)}
+
+/* ── HERO CONTENT ── */
+.hero-content{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;padding:0 60px 90px}
+.hero-eyebrow{font-family:var(--sans);font-size:9px;font-weight:200;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fadeUp .7s 2.2s var(--ease) forwards}
+.hero-main{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:flex-end}
+.hero-h1{font-family:var(--serif);font-size:clamp(42px,5.5vw,82px);font-weight:400;line-height:1.04;color:var(--ivory);letter-spacing:-.01em;opacity:0;animation:fadeUp .9s 2.4s var(--ease) forwards}
+.hero-h1 em{font-style:italic;color:rgba(242,237,228,.55)}
+.hero-r{opacity:0;animation:fadeUp .8s 2.7s var(--ease) forwards;display:flex;flex-direction:column;align-items:flex-end;gap:28px}
+.hero-sub{font-family:var(--body);font-size:16px;font-style:italic;color:var(--stone);line-height:1.75;text-align:right;max-width:340px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn-gold{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;background:var(--gold);color:var(--deep);padding:14px 30px;text-decoration:none;transition:background .3s;display:inline-block;border:none}
+.btn-gold:hover{background:var(--gold-l)}
+.btn-ghost-w{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(242,237,228,.32);color:var(--ivory);padding:14px 30px;text-decoration:none;transition:all .3s;display:inline-block}
+.btn-ghost-w:hover{border-color:var(--gold);background:var(--gold);color:var(--deep)}
+.hero-note{font-family:var(--sans);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,237,228,.28);opacity:0;animation:fadeUp .7s 3s var(--ease) forwards;text-align:right}
+
+/* ── SLIDESHOW CONTROLS ── */
+.slide-ctrl{position:absolute;bottom:88px;left:60px;z-index:6;display:flex;align-items:center;gap:16px}
+.sdots{display:flex;gap:8px;align-items:center}
+.sdot{width:20px;height:1px;background:rgba(242,237,228,.2);border:none;padding:4px 0;cursor:pointer;transition:background .4s,width .5s var(--ease);position:relative}
+.sdot::after{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:inherit;transform:translateY(-50%)}
+.sdot.on{background:var(--gold);width:40px}
+.sarr{width:36px;height:36px;border:1px solid rgba(242,237,228,.18);background:none;color:rgba(242,237,228,.5);font-size:14px;display:flex;align-items:center;justify-content:center;transition:border-color .3s,color .3s,background .3s}
+.sarr:hover{border-color:var(--gold);color:var(--gold);background:rgba(196,169,107,.08)}
+.sctr{font-family:var(--sans);font-size:10px;font-weight:200;letter-spacing:.2em;color:rgba(242,237,228,.28);margin-left:4px;min-width:44px}
+
+/* ── SLIDE CAPTION (bottom right) ── */
+.slide-cap-wrap{position:absolute;bottom:90px;right:60px;z-index:6;text-align:right}
+.slide-cap-title{font-family:var(--body);font-size:13px;font-style:italic;color:rgba(242,237,228,.35);display:block;transition:opacity .6s}
+.slide-cap-sub{font-family:var(--sans);font-size:9px;font-weight:200;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,237,228,.2);display:block;margin-top:3px;transition:opacity .6s}
+
+/* ── SLIDE PROGRESS BAR (thin line under dots) ── */
+.slide-progress{position:absolute;bottom:0;left:0;right:0;z-index:6;height:2px;background:rgba(242,237,228,.06)}
+.slide-progress-fill{height:100%;width:0;background:linear-gradient(90deg,transparent,var(--gold));transition:width linear}
+
+/* ── SLIDE INDICATOR (top-right) ── */
+.slide-badge{position:absolute;top:140px;right:60px;z-index:6;opacity:0;animation:fadeUp .6s 3.2s var(--ease) forwards}
+.slide-badge-inner{border:1px solid rgba(196,169,107,.2);padding:10px 16px;text-align:center}
+.slide-badge-n{font-family:var(--serif);font-size:22px;color:var(--gold);font-weight:400;line-height:1}
+.slide-badge-lbl{font-family:var(--sans);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,237,228,.3);margin-top:2px}
+
+/* Pause / play */
+.slide-pause{position:absolute;bottom:88px;left:260px;z-index:6;background:none;border:none;color:rgba(242,237,228,.3);font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-family:var(--sans);transition:color .3s;display:flex;align-items:center;gap:6px}
+.slide-pause:hover{color:rgba(242,237,228,.7)}
+.pause-icon{width:12px;height:12px;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0}
+
+/* ══════════════════════════════════════
+   TAB BAR
+══════════════════════════════════════ */
+#tabbar{background:var(--white);border-bottom:1.5px solid var(--ivory-dd);position:sticky;top:0;z-index:150;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 20px rgba(58,55,48,.07)}
+#tabbar::-webkit-scrollbar{display:none}
+.tab-ul{display:flex;min-width:max-content;padding:0 60px;list-style:none}
+.tab-btn{font-family:var(--sans);font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.45;background:none;border:none;padding:21px 26px;white-space:nowrap;position:relative;transition:opacity .3s}
+.tab-btn::after{content:'';position:absolute;bottom:-1.5px;left:26px;right:26px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .4s var(--ease)}
+.tab-btn.on{opacity:1}
+.tab-btn.on::after{transform:scaleX(1)}
+.tab-btn:hover:not(.on){opacity:.8}
+
+/* PANELS */
+.panel{display:none}.panel.on{display:block}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(28px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.r.v{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.42s}.d5{transition-delay:.54s}
+
+/* SHARED */
+.eyebrow{font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:18px}
+.rule{width:32px;height:1px;margin-bottom:32px}.rule.g{background:var(--gold)}.rule.s{background:var(--stone)}
+h2.disp{font-family:var(--serif);font-size:clamp(30px,3.5vw,48px);font-weight:400;line-height:1.1;color:var(--deep);letter-spacing:-.01em}
+h2.disp.lt{color:var(--ivory)}
+h2.disp em{font-style:italic}
+.bodytext{font-family:var(--body);font-size:17px;line-height:1.85;color:var(--taupe)}
+.bodytext.lt{color:var(--stone)}
+.tlink{font-family:var(--sans);font-size:10px;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--stone);padding-bottom:2px;display:inline-block;transition:color .3s,border-color .3s}
+.tlink:hover{color:var(--gold);border-color:var(--gold)}
+.tlink.lt{color:var(--ivory);border-color:rgba(242,237,228,.35)}
+.tlink.lt:hover{color:var(--gold);border-color:var(--gold)}
+.btn-dk{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;background:var(--deep);color:var(--ivory);padding:14px 30px;text-decoration:none;border:none;transition:background .3s;display:inline-block}
+.btn-dk:hover{background:var(--ink)}
+.btn-g{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);padding:14px 30px;text-decoration:none;transition:background .3s,color .3s;display:inline-block}
+.btn-g:hover{background:var(--gold);color:var(--deep)}
+.sec{padding:96px 60px}
+
+/* STORY */
+.story-wrap{background:var(--white);display:grid;grid-template-columns:1fr 1fr}
+.story-vis{position:relative;min-height:580px;overflow:hidden}
+.story-vis-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 60%,rgba(42,74,78,.6) 0%,transparent 60%),linear-gradient(170deg,#0e1a1c 0%,#1a2c30 50%,#0e1618 100%)}
+.story-vis-bg svg{position:absolute;inset:0;width:100%;height:100%}
+.story-vis-cap{position:absolute;bottom:0;left:0;right:0;padding:18px 28px;background:linear-gradient(transparent,rgba(10,20,22,.8));font-family:var(--sans);font-size:9px;font-weight:200;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.story-text{padding:80px 72px;display:flex;flex-direction:column;justify-content:center}
+blockquote.pull{font-family:var(--serif);font-size:clamp(18px,2vw,23px);font-style:italic;color:var(--ink);line-height:1.5;border-left:1px solid var(--gold);padding-left:24px;margin:32px 0}
+
+/* WHY */
+.why-wrap{background:var(--deep);padding:96px 60px}
+.why-hd{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:60px}
+.why-cells{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.05)}
+.wc{background:var(--deep);padding:44px 36px;transition:background .4s;position:relative;overflow:hidden}
+.wc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(196,169,107,.3),transparent);transform:scaleX(0);transition:transform .5s var(--ease)}
+.wc:hover{background:rgba(255,255,255,.025)}.wc:hover::before{transform:scaleX(1)}
+.wc-n{font-family:var(--serif);font-size:54px;font-weight:400;color:var(--gold-dim);line-height:1;margin-bottom:20px}
+.wc-t{font-family:var(--serif);font-size:20px;color:var(--ivory);margin-bottom:12px;line-height:1.2}
+.wc-b{font-family:var(--body);font-size:14px;color:var(--taupe);line-height:1.75}
+
+/* MASTERPLAN */
+.mp-wrap{background:var(--ivory);padding:96px 60px}
+.mp-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px}
+.mp-vis{position:relative;aspect-ratio:1;background:var(--ivory-d);overflow:hidden}
+.mp-vis svg{position:absolute;inset:0;width:100%;height:100%}
+.stats-col{display:flex;flex-direction:column}
+.stat-item{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--ivory-dd)}
+.stat-item:first-child{border-top:1px solid var(--ivory-dd)}
+.stat-n{font-family:var(--serif);font-size:48px;font-weight:400;color:var(--deep);line-height:1}
+.stat-n sup{font-size:18px;vertical-align:super}
+.stat-lbl{font-family:var(--sans);font-size:12px;font-weight:300;letter-spacing:.1em;color:var(--ink);margin-bottom:3px}
+.stat-sub{font-family:var(--body);font-size:13px;font-style:italic;color:var(--taupe)}
+
+/* INVESTMENT */
+.inv-wrap{background:var(--deep);padding:96px 60px}
+.inv-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);margin-top:60px}
+.ic{background:var(--deep);padding:36px 28px;transition:background .3s}
+.ic:hover{background:rgba(255,255,255,.03)}
+.ic-lbl{font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:.25em;text-transform:uppercase;color:var(--taupe);margin-bottom:18px}
+.ic.hl .ic-lbl{color:var(--gold)}
+.ic-val{font-family:var(--serif);font-size:28px;font-weight:400;color:var(--ivory);line-height:1.2}
+.ic.hl{border-top:1px solid var(--gold)}.ic.hl .ic-val{color:var(--gold)}
+.ic-sub{font-family:var(--body);font-size:13px;font-style:italic;color:var(--taupe);margin-top:8px}
+
+/* LIFESTYLE */
+.life-wrap{display:grid;grid-template-columns:1fr 1fr}
+.life-vis{position:relative;min-height:580px;overflow:hidden}
+.life-vis-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 40% 60%,rgba(42,74,78,.5) 0%,transparent 60%),linear-gradient(155deg,#131e20 0%,#1a2a2e 50%,#0e1618 100%)}
+.life-vis-bg svg{position:absolute;inset:0;width:100%;height:100%}
+.life-vis-cap{position:absolute;bottom:20px;left:24px;font-family:var(--sans);font-size:9px;font-weight:200;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,237,228,.4)}
+.life-text{padding:80px 72px;display:flex;flex-direction:column;justify-content:center;background:var(--white)}
+
+/* TRUST */
+.trust-wrap{background:var(--ivory-d);padding:96px 60px}
+.trust-layout{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:60px}
+.trust-list{display:flex;flex-direction:column}
+.ti{display:grid;grid-template-columns:32px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--ivory-dd)}
+.ti:first-child{border-top:1px solid var(--ivory-dd)}
+.ti-mark{font-family:var(--serif);font-size:14px;color:var(--gold);margin-top:1px}
+.ti-t{font-family:var(--sans);font-size:12px;font-weight:300;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+.ti-b{font-family:var(--body);font-size:15px;color:var(--taupe);line-height:1.7}
+.trust-q{background:var(--deep);padding:52px;display:flex;flex-direction:column;justify-content:center}
+.trust-bq{font-family:var(--serif);font-size:clamp(24px,2.8vw,36px);font-weight:400;font-style:italic;line-height:1.4;color:var(--ivory);margin-bottom:28px}
+.trust-byline{font-family:var(--sans);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-bottom:36px}
+
+/* FOUNDERS */
+.founders-wrap{background:var(--deep);padding:140px 60px;text-align:center;position:relative;overflow:hidden}
+.founders-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(196,169,107,.07) 0%,transparent 65%)}
+.founders-deco{position:absolute;inset:0;pointer-events:none;opacity:.06}
+.founders-inner{position:relative;z-index:1;max-width:680px;margin:0 auto}
+.founders-orn{width:1px;height:56px;background:linear-gradient(transparent,var(--gold));margin:0 auto 44px}
+.founders-h{font-family:var(--serif);font-size:clamp(36px,5vw,64px);font-weight:400;color:var(--ivory);line-height:1.05;margin-bottom:22px}
+.founders-h em{font-style:italic;color:rgba(242,237,228,.5)}
+.founders-body{font-family:var(--body);font-size:17px;font-style:italic;color:var(--stone);line-height:1.8;max-width:560px;margin:0 auto 48px}
+.founders-orn-b{width:36px;height:1px;background:var(--gold);margin:0 auto 36px}
+
+/* FORM */
+.form-wrap{background:var(--white);padding:96px 60px}
+.form-layout{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start;max-width:1200px;margin:0 auto}
+.field{margin-bottom:26px}
+.fl{font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:.28em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:9px}
+.fi,.fs{width:100%;background:transparent;border:none;border-bottom:1px solid var(--ivory-dd);padding:10px 0;font-family:var(--body);font-size:15px;color:var(--ink);outline:none;transition:border-color .3s;appearance:none}
+.fi::placeholder{color:var(--stone);font-style:italic}
+.fi:focus,.fs:focus{border-bottom-color:var(--gold)}
+.fs option{background:var(--white)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fsub{width:100%;margin-top:8px;padding:16px;background:var(--deep);color:var(--ivory);font-family:var(--sans);font-size:10px;font-weight:300;letter-spacing:.26em;text-transform:uppercase;border:none;transition:background .3s}
+.fsub:hover{background:var(--ink)}
+.ffine{font-family:var(--sans);font-size:10px;font-weight:200;color:var(--stone);text-align:center;margin-top:12px;letter-spacing:.04em}
+.ci-lbl{font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;margin-top:22px}
+.ci-val{font-family:var(--body);font-size:15px;color:var(--taupe)}
+
+/* VILLA TYPES */
+.villa-hband{background:var(--deep);padding:72px 60px 0}
+.vsw-row{display:flex;border:1px solid rgba(255,255,255,.1);width:fit-content;margin-top:36px}
+.vsw{font-family:var(--sans);font-size:10px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;background:none;border:none;color:rgba(242,237,228,.4);padding:13px 26px;transition:background .3s,color .3s;border-right:1px solid rgba(255,255,255,.1)}
+.vsw:last-child{border-right:none}
+.vsw.on{background:var(--gold);color:var(--deep)}
+.vsw:hover:not(.on){background:rgba(255,255,255,.05);color:var(--ivory)}
+.vpanel{display:none}.vpanel.on{display:block}
+.villa-detail{display:grid;grid-template-columns:1fr 1fr}
+.villa-vis{position:relative;min-height:540px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--deep)}
+.villa-vis-bg{position:absolute;inset:0}
+.v200-bg{background:radial-gradient(ellipse 70% 50% at 50% 60%,rgba(42,74,78,.4) 0%,transparent 60%),linear-gradient(165deg,#141e20 0%,#1a2a2c 50%,#0e1618 100%)}
+.v300-bg{background:radial-gradient(ellipse 80% 55% at 55% 55%,rgba(196,169,107,.15) 0%,transparent 55%),linear-gradient(155deg,#1c1510 0%,#241a0e 40%,#1a1a14 100%)}
+.v400-bg{background:radial-gradient(ellipse 90% 60% at 50% 45%,rgba(42,74,78,.5) 0%,transparent 60%),linear-gradient(150deg,#0e1418 0%,#141c22 45%,#0c1014 100%)}
+.villa-vis svg{position:absolute;inset:0;width:100%;height:100%}
+.villa-fp{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(100px,18vw,170px);font-weight:400;color:rgba(196,169,107,.1);line-height:1;pointer-events:none;user-select:none}
+.villa-vis-lbl{position:absolute;bottom:24px;left:24px;font-family:var(--sans);font-size:9px;font-weight:200;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,237,228,.3)}
+.villa-info{background:var(--ivory);padding:56px 60px}
+.villa-name{font-family:var(--serif);font-size:clamp(28px,3vw,42px);font-weight:400;color:var(--deep);margin-bottom:5px;line-height:1.1}
+.villa-name em{font-style:italic;color:var(--taupe)}
+.villa-tag{font-family:var(--body);font-size:15px;font-style:italic;color:var(--taupe);margin-bottom:32px}
+.villa-price-blk{background:var(--deep);padding:20px 24px;margin-bottom:32px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.vp-lbl{font-family:var(--sans);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.vp-val{font-family:var(--serif);font-size:26px;color:var(--gold);font-weight:400}
+.vp-note{font-family:var(--body);font-size:13px;font-style:italic;color:var(--taupe)}
+.spec-t{display:flex;flex-direction:column;margin-bottom:24px}
+.spec-r{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--ivory-dd)}
+.spec-r:first-child{border-top:1px solid var(--ivory-dd)}
+.spec-k{font-family:var(--sans);font-size:11px;font-weight:300;color:var(--taupe);letter-spacing:.05em}
+.spec-v{font-family:var(--body);font-size:15px;color:var(--ink)}
+.feat-g{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:28px}
+.feat-i{font-family:var(--body);font-size:14px;color:var(--taupe);display:flex;align-items:center;gap:8px}
+.feat-i::before{content:"—";color:var(--gold);font-family:var(--sans);flex-shrink:0}
+.villa-cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.avail-band{background:var(--ivory-d);padding:22px 60px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--ivory-dd);flex-wrap:wrap;gap:12px}
+.av-i{display:flex;align-items:center;gap:9px}
+.av-dot{width:8px;height:8px;border-radius:50%}
+.av-dot.a{background:#6B9E7A}.av-dot.r{background:var(--gold)}.av-dot.s{background:var(--stone)}
+.av-lbl{font-family:var(--sans);font-size:10px;font-weight:300;letter-spacing:.1em;color:var(--taupe)}
+.av-num{font-family:var(--serif);font-size:18px;color:var(--ink);margin-left:4px}
+
+/* FACILITIES */
+.fac-hband{background:var(--deep);padding:72px 60px}
+.fac-intro{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end}
+.fac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.05);margin-top:56px}
+.fac-c{background:var(--deep);padding:44px 34px;transition:background .4s}
+.fac-c:hover{background:rgba(255,255,255,.03)}
+.fac-icon{width:44px;height:44px;margin-bottom:20px}
+.fac-icon svg{width:100%;height:100%}
+.fac-t{font-family:var(--serif);font-size:19px;color:var(--ivory);margin-bottom:10px;line-height:1.2}
+.fac-b{font-family:var(--body);font-size:14px;color:var(--taupe);line-height:1.75}
+.fac-tag{display:inline-block;font-family:var(--sans);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(196,169,107,.3);padding:2px 8px;margin-top:14px}
+.well-wrap{background:var(--ivory);padding:96px 60px}
+.well-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:50px}
+.well-vis{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--deep)}
+.well-vis-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 45% 55%,rgba(42,74,78,.5) 0%,transparent 60%),linear-gradient(160deg,#131e20 0%,#1a2c30 55%,#0e1618 100%)}
+.well-vis-bg svg{position:absolute;inset:0;width:100%;height:100%}
+.well-vis-lbl{position:relative;z-index:1;font-family:var(--sans);font-size:9px;font-weight:200;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);text-align:center}
+.wf{padding:20px 0;border-bottom:1px solid var(--ivory-dd);display:flex;align-items:flex-start;gap:18px}
+.wf:first-child{border-top:1px solid var(--ivory-dd)}
+.wf-icon{flex-shrink:0;color:var(--gold);font-size:16px;margin-top:2px;width:20px;text-align:center}
+.wf-t{font-family:var(--sans);font-size:12px;font-weight:300;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.wf-b{font-family:var(--body);font-size:14px;color:var(--taupe);line-height:1.65}
+.svc-wrap{background:var(--white);padding:96px 60px}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ivory-dd);margin-top:48px}
+.svc{padding:34px 26px;border-right:1px solid var(--ivory-dd)}
+.svc:last-child{border-right:none}
+.svc-t{font-family:var(--serif);font-size:18px;color:var(--deep);margin-bottom:10px;line-height:1.2}
+.svc-b{font-family:var(--body);font-size:13px;color:var(--taupe);line-height:1.7}
+.svc-tag{display:inline-block;font-family:var(--sans);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(196,169,107,.3);padding:2px 8px;margin-top:12px}
+.out-wrap{background:var(--deep);padding:96px 60px}
+.out-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:50px}
+.out-vis{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--deep)}
+.out-vis-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 40% 50%,rgba(42,74,78,.45) 0%,transparent 60%),linear-gradient(160deg,#0e1a1c 0%,#132428 40%,#0e1618 100%)}
+.out-vis-bg svg{position:absolute;inset:0;width:100%;height:100%}
+.out-vis-lbl{position:relative;z-index:1;font-family:var(--sans);font-size:9px;font-weight:200;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);text-align:center}
+.ol-i{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.ol-i:first-child{border-top:1px solid rgba(255,255,255,.07)}
+.ol-n{font-family:var(--serif);font-size:22px;color:var(--gold-dim);min-width:28px;line-height:1.2;flex-shrink:0}
+.ol-t{font-family:var(--sans);font-size:12px;font-weight:300;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory);margin-bottom:4px}
+.ol-b{font-family:var(--body);font-size:13px;color:var(--taupe);line-height:1.6}
+
+/* GALLERY */
+.gal-top{background:var(--white);padding:72px 60px 0}
+.gal-cats{display:flex;border-bottom:1px solid var(--ivory-dd);margin-top:32px}
+.gcat{font-family:var(--sans);font-size:10px;font-weight:300;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);background:none;border:none;padding:13px 22px;border-bottom:1px solid transparent;margin-bottom:-1px;transition:color .3s,border-color .3s}
+.gcat.on{color:var(--ink);border-bottom-color:var(--gold)}
+.gcat:hover:not(.on){color:var(--ink)}
+.masonry{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px 60px 60px;background:var(--white)}
+.mi{overflow:hidden;position:relative;background:var(--deep)}
+.mi-bg{width:100%;min-height:220px;display:flex;align-items:center;justify-content:center;transition:transform .7s var(--ease);position:relative}
+.mi:hover .mi-bg{transform:scale(1.04)}
+.mi:nth-child(4n+1){grid-row:span 2}.mi:nth-child(4n+1) .mi-bg{min-height:460px}
+.mi:nth-child(7n+2){grid-column:span 2}.mi:nth-child(7n+2) .mi-bg{min-height:300px}
+.mi:nth-child(1) .mi-bg{background:linear-gradient(165deg,#0e1a1c,#1a2c30,#0e1618)}
+.mi:nth-child(2) .mi-bg{background:linear-gradient(155deg,#1c1510,#241a0e,#1a1a14)}
+.mi:nth-child(3) .mi-bg{background:linear-gradient(170deg,#131820,#1a2028,#101620)}
+.mi:nth-child(4) .mi-bg{background:linear-gradient(145deg,#141e18,#1e2c20,#101814)}
+.mi:nth-child(5) .mi-bg{background:linear-gradient(160deg,#1c1814,#2a2018,#181410)}
+.mi:nth-child(6) .mi-bg{background:linear-gradient(175deg,#0e1820,#142030,#0c1018)}
+.mi:nth-child(7) .mi-bg{background:linear-gradient(150deg,#181414,#281e1c,#141010)}
+.mi:nth-child(8) .mi-bg{background:linear-gradient(165deg,#101c1e,#182428,#0c1416)}
+.mi:nth-child(9) .mi-bg{background:linear-gradient(155deg,#1a1612,#221c16,#141210)}
+.mi:nth-child(10) .mi-bg{background:linear-gradient(170deg,#0e1618,#142022,#0c1214)}
+.mi:nth-child(11) .mi-bg{background:linear-gradient(145deg,#161a14,#20241a,#101410)}
+.mi:nth-child(12) .mi-bg{background:linear-gradient(160deg,#1c1210,#261816,#160e0c)}
+.mi-overlay{position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(10,10,8,.7) 100%)}
+.mi-cap{position:absolute;bottom:0;left:0;right:0;padding:14px 18px;font-family:var(--sans);font-size:9px;font-weight:200;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,237,228,.6);opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
+.mi:hover .mi-cap{opacity:1;transform:none}
+
+/* LOCATION */
+.loc-top{background:var(--ivory);padding:72px 60px}
+.loc-intro{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;margin-bottom:56px}
+.loc-map{position:relative;background:var(--ivory-d);border:1px solid var(--ivory-dd);height:380px;overflow:hidden}
+.loc-map-bg{position:absolute;inset:0}
+.loc-map-bg svg{position:absolute;inset:0;width:100%;height:100%}
+.mpin{position:absolute;z-index:2}
+.mpin-dot{width:10px;height:10px;border-radius:50%;position:relative}
+.mpin-dot::before{content:"";position:absolute;inset:-5px;border:1px solid currentColor;border-radius:50%;opacity:.5;animation:ping 2s infinite}
+@keyframes ping{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.8);opacity:0}}
+.mpin.site .mpin-dot{background:var(--gold);color:var(--gold)}
+.mpin.airport .mpin-dot{background:var(--taupe);color:var(--taupe)}
+.mpin.senggigi .mpin-dot{background:var(--stone);color:var(--stone)}
+.mpin-lbl{position:absolute;top:-20px;left:14px;font-family:var(--sans);font-size:8px;font-weight:300;letter-spacing:.12em;white-space:nowrap}
+.mpin.site .mpin-lbl{color:var(--gold-l);font-weight:400}
+.mpin.airport .mpin-lbl,.mpin.senggigi .mpin-lbl{color:var(--taupe)}
+.prox-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ivory-dd);border:1px solid var(--ivory-dd)}
+.prox-c{background:var(--ivory);padding:32px 28px}
+.prox-d{font-family:var(--serif);font-size:34px;color:var(--deep);font-weight:400;line-height:1;margin-bottom:5px}
+.prox-u{font-size:16px;color:var(--gold)}
+.prox-n{font-family:var(--sans);font-size:11px;font-weight:300;letter-spacing:.08em;color:var(--ink);margin-bottom:5px}
+.prox-note{font-family:var(--body);font-size:13px;font-style:italic;color:var(--taupe)}
+.growth-wrap{background:var(--deep);padding:96px 60px}
+.growth-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:50px}
+.gi{padding:24px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.gi:first-child{border-top:1px solid rgba(255,255,255,.07)}
+.gi-yr{font-family:var(--serif);font-size:26px;color:var(--gold-dim);margin-bottom:6px}
+.gi-t{font-family:var(--sans);font-size:12px;font-weight:300;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory);margin-bottom:5px}
+.gi-b{font-family:var(--body);font-size:14px;color:var(--taupe);line-height:1.65}
+
+/* FOOTER */
+footer{background:var(--deep);padding:60px;border-top:1px solid rgba(255,255,255,.06)}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:32px}
+.ft-logo{font-family:var(--serif);font-size:18px;color:var(--ivory);margin-bottom:5px;font-weight:400}
+.ft-sub{font-family:var(--sans);font-size:9px;font-weight:200;letter-spacing:.25em;text-transform:uppercase;color:var(--taupe);margin-bottom:14px}
+.ft-blurb{font-family:var(--body);font-size:14px;font-style:italic;color:var(--taupe);line-height:1.7;max-width:240px}
+.ft-col-h{font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:.28em;text-transform:uppercase;color:var(--taupe);margin-bottom:18px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft-links a{font-family:var(--sans);font-size:12px;font-weight:200;color:var(--stone);text-decoration:none;letter-spacing:.05em;transition:color .3s}
+.ft-links a:hover{color:var(--ivory)}
+.ft-bot{display:flex;align-items:center;justify-content:space-between}
+.ft-copy{font-family:var(--sans);font-size:10px;font-weight:200;color:var(--taupe);letter-spacing:.05em}
+.ft-gold{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--gold)}
+
+/* FLOATING */
+#fi{position:fixed;bottom:36px;right:36px;z-index:150;opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none}
+#fi.show{opacity:1;transform:none;pointer-events:all}
+.fi-btn{font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:.2em;text-transform:uppercase;background:var(--deep);color:var(--ivory);border:1px solid rgba(255,255,255,.12);padding:12px 20px;text-decoration:none;display:flex;align-items:center;gap:9px;transition:border-color .3s}
+.fi-btn:hover{border-color:var(--gold)}
+.fi-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:20px 24px}.nav-enq{display:none}
+  nav.sc{padding:14px 24px}
+  .hero-main{grid-template-columns:1fr}.hero-r{align-items:flex-start}.hero-sub{text-align:left}
+  .hero-content{padding:0 24px 60px}
+  .slide-ctrl{left:24px;bottom:64px}.slide-cap-wrap{right:24px;bottom:68px}.slide-badge{right:24px;top:100px}
+  .slide-pause{left:200px}
+  .tab-ul{padding:0 24px}
+  .story-wrap,.why-hd,.mp-layout,.trust-layout,.life-wrap,.form-layout,.villa-detail,.fac-intro,.well-layout,.out-layout,.loc-intro,.growth-layout,.fm-inner{grid-template-columns:1fr;gap:0}
+  .fm-aside{display:none}
+  .story-vis,.life-vis{min-height:280px}.story-text,.life-text{padding:48px 24px}
+  .villa-vis{min-height:260px}.villa-info{padding:36px 24px}
+  .villa-hband,.fac-hband{padding:56px 24px 0}
+  .well-wrap,.svc-wrap,.out-wrap,.loc-top,.growth-wrap,.founders-wrap,.form-wrap,.trust-wrap,.mp-wrap,.why-wrap,.inv-wrap{padding:64px 24px}
+  .why-cells,.fac-grid{grid-template-columns:1fr}
+  .inv-cards,.svc-grid,.prox-grid{grid-template-columns:1fr 1fr}
+  .masonry{padding:5px 24px 40px;grid-template-columns:1fr 1fr}
+  .mi:nth-child(4n+1){grid-row:span 1}.mi:nth-child(7n+2){grid-column:span 1}
+  .mi-bg,.mi:nth-child(4n+1) .mi-bg,.mi:nth-child(7n+2) .mi-bg{min-height:180px}
+  .avail-band{padding:20px 24px}
+  .ft-top{grid-template-columns:1fr 1fr;gap:36px}.ft-bot{flex-direction:column;gap:10px;text-align:center}
+  #fi{bottom:16px;right:16px}
+  .frow{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+
+</head>
+<body>
+<div id="prog"><div id="prog-f"></div></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-word">Patria Paradise Villa</div>
+  <div class="ld-sub">Sekotong · Lombok · Indonesia</div>
+  <div class="ld-bar"></div>
+</div>
+
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo" id="nLogo">
+    Patria Paradise Villa
+    <small>by Patria Bumi Artha</small>
+  </a>
+  <div class="nav-r">
+    <a href="#contact" class="nav-enq" id="nEnq" onclick="gotoContact(event)">Private Enquiry</a>
+    <button class="mbtn" id="mBtn" aria-label="Toggle navigation" aria-expanded="false">
+      <div class="bgr" id="bgr"><span></span><span></span><span></span></div>
+      <span id="mLbl">Menu</span>
+    </button>
+  </div>
+</nav>
+
+<div id="fmenu" role="dialog" aria-label="Site navigation" aria-modal="true">
+  <div class="fm-inner">
+    <ul class="fm-links">
+      <li><a href="#" onclick="switchTab('overview');closeFM()">Overview <span class="fm-num">01</span></a></li>
+      <li><a href="#" onclick="switchTab('villas');closeFM()">Villa Types <span class="fm-num">02</span></a></li>
+      <li><a href="#" onclick="switchTab('facilities');closeFM()">Facilities <span class="fm-num">03</span></a></li>
+      <li><a href="#" onclick="switchTab('gallery');closeFM()">Gallery <span class="fm-num">04</span></a></li>
+      <li><a href="#" onclick="switchTab('location');closeFM()">Location <span class="fm-num">05</span></a></li>
+      <li><a href="#" onclick="gotoContact(event);closeFM()">Private Enquiry <span class="fm-num">06</span></a></li>
+    </ul>
+    <div class="fm-aside">
+      <div>
+        <div class="fm-lbl">Location</div>
+        <div class="fm-loc">Sekotong, West Lombok<br>Nusa Tenggara Barat<br>Indonesia</div>
+      </div>
+      <div>
+        <div class="fm-lbl">Founders Allocation</div>
+        <a href="#" class="fm-cta" onclick="gotoContact(event);closeFM()">Request Investment Brief</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HERO SLIDESHOW ══ -->
+<section id="hero" aria-label="Hero slideshow — Patria Paradise Villa">
+  
+  <div class="s1 slide active" role="img" aria-label="Coastal Luxury · Sekotong Bay">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-top"></div>
+    <div class="slide-scene"><svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 478 Q240 460 480 472 Q720 484 960 465 Q1200 446 1440 462" fill="none" stroke="rgba(196,169,107,.09)" stroke-width="1"/>
+      <path d="M0 498 Q220 482 440 494 Q660 506 880 488 Q1100 470 1320 484 Q1380 488 1440 482" fill="none" stroke="rgba(196,169,107,.05)" stroke-width="1"/>
+      <line x1="72" y1="180" x2="72" y2="700" stroke="rgba(196,169,107,.07)" stroke-width="1"/>
+      <line x1="1368" y1="180" x2="1368" y2="700" stroke="rgba(196,169,107,.05)" stroke-width="1"/>
+      <ellipse cx="720" cy="468" rx="380" ry="18" fill="rgba(196,169,107,.04)"/>
+      <path d="M860 468 Q920 440 980 444 Q1040 448 1090 462 Q1060 466 1040 460 Q980 448 920 445 Q860 472 860 468Z" fill="rgba(10,18,20,.65)"/>
+      <path d="M180 474 Q240 455 288 458 Q336 461 370 470 Q350 474 330 468 Q284 462 240 460 Q180 478 180 474Z" fill="rgba(10,18,20,.55)"/>
+      <circle cx="110" cy="130" r="1.2" fill="rgba(242,237,228,.45)"/><circle cx="340" cy="85" r="1" fill="rgba(242,237,228,.35)"/>
+      <circle cx="580" cy="115" r="1.2" fill="rgba(242,237,228,.4)"/><circle cx="820" cy="75" r="1" fill="rgba(242,237,228,.3)"/>
+      <circle cx="1100" cy="105" r="1" fill="rgba(242,237,228,.35)"/><circle cx="1290" cy="145" r="1.2" fill="rgba(242,237,228,.4)"/>
+      <circle cx="960" cy="55" r="1" fill="rgba(242,237,228,.3)"/><circle cx="200" cy="195" r=".8" fill="rgba(242,237,228,.25)"/>
+      <circle cx="460" cy="50" r="1" fill="rgba(242,237,228,.3)"/><circle cx="700" cy="90" r=".8" fill="rgba(242,237,228,.25)"/>
+    </svg></div>
+  </div>
+  <div class="s2 slide" role="img" aria-label="Golden Hour · Hillside Estate">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-top"></div>
+    <div class="slide-scene"><svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <ellipse cx="720" cy="480" rx="320" ry="180" fill="rgba(196,169,107,.07)"/>
+      <ellipse cx="720" cy="480" rx="160" ry="70" fill="rgba(196,169,107,.09)"/>
+      <path d="M0 900 L0 600 Q120 500 240 525 Q360 550 480 480 Q600 410 720 435 Q840 460 960 420 Q1080 380 1200 440 Q1320 500 1440 465 L1440 900Z" fill="rgba(8,12,10,.78)"/>
+      <path d="M0 900 L0 670 Q240 600 480 620 Q720 640 960 600 Q1200 560 1440 590 L1440 900Z" fill="rgba(6,10,8,.55)"/>
+      <path d="M0 476 Q360 458 720 470 Q1080 482 1440 466" fill="none" stroke="rgba(196,169,107,.1)" stroke-width="1"/>
+      <circle cx="80" cy="110" r="1.2" fill="rgba(242,237,228,.4)"/><circle cx="400" cy="75" r="1" fill="rgba(242,237,228,.3)"/>
+      <circle cx="700" cy="95" r="1" fill="rgba(242,237,228,.35)"/><circle cx="1100" cy="85" r="1.2" fill="rgba(242,237,228,.3)"/>
+      <circle cx="1350" cy="125" r="1" fill="rgba(242,237,228,.4)"/>
+      <path d="M0 456 Q480 444 720 450 Q960 456 1440 448" fill="none" stroke="rgba(196,169,107,.05)" stroke-width="1"/>
+    </svg></div>
+  </div>
+  <div class="s3 slide" role="img" aria-label="Moonrise · Founders Estate">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-top"></div>
+    <div class="slide-scene"><svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <circle cx="360" cy="175" r="22" fill="rgba(242,237,228,.07)"/>
+      <circle cx="356" cy="171" r="14" fill="rgba(242,237,228,.05)"/>
+      <ellipse cx="360" cy="462" rx="130" ry="7" fill="rgba(196,169,107,.04)"/>
+      <line x1="360" y1="198" x2="360" y2="462" stroke="rgba(196,169,107,.03)" stroke-width="80" style="filter:blur(24px)"/>
+      <path d="M0 460 Q240 446 480 458 Q720 470 960 452 Q1200 434 1440 452" fill="none" stroke="rgba(200,191,176,.06)" stroke-width="1"/>
+      <path d="M0 482 Q200 470 400 480 Q600 490 800 474 Q1000 458 1200 472 Q1340 480 1440 470" fill="none" stroke="rgba(200,191,176,.04)" stroke-width="1"/>
+      <path d="M0 502 Q360 490 720 500 Q1080 510 1440 494" fill="none" stroke="rgba(196,169,107,.03)" stroke-width="1"/>
+      <circle cx="900" cy="95" r="1" fill="rgba(242,237,228,.4)"/><circle cx="1200" cy="65" r="1.2" fill="rgba(242,237,228,.35)"/>
+      <circle cx="600" cy="85" r="1" fill="rgba(242,237,228,.3)"/><circle cx="200" cy="105" r="1" fill="rgba(242,237,228,.35)"/>
+      <circle cx="1050" cy="130" r=".8" fill="rgba(242,237,228,.25)"/><circle cx="750" cy="50" r="1" fill="rgba(242,237,228,.3)"/>
+    </svg></div>
+  </div>
+  <div class="s4 slide" role="img" aria-label="Tropical Paradise · Lush Coastline">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-top"></div>
+    <div class="slide-scene"><svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 900 L0 560 Q100 500 200 530 Q260 550 280 620 Q280 900 0 900Z" fill="rgba(10,28,18,.7)"/>
+      <path d="M1440 900 L1440 540 Q1340 470 1220 510 Q1160 535 1140 600 L1140 900Z" fill="rgba(10,28,18,.65)"/>
+      <line x1="210" y1="520" x2="210" y2="330" stroke="rgba(15,40,20,.8)" stroke-width="8"/>
+      <ellipse cx="210" cy="330" rx="55" ry="32" fill="rgba(12,38,15,.65)" transform="rotate(-12 210 330)"/>
+      <ellipse cx="210" cy="330" rx="50" ry="28" fill="rgba(12,38,15,.5)" transform="rotate(18 210 330)"/>
+      <line x1="1200" y1="540" x2="1210" y2="310" stroke="rgba(15,40,20,.7)" stroke-width="6"/>
+      <ellipse cx="1210" cy="310" rx="45" ry="26" fill="rgba(12,38,15,.6)" transform="rotate(-8 1210 310)"/>
+      <path d="M0 472 Q360 456 720 468 Q1080 480 1440 462" fill="none" stroke="rgba(196,169,107,.08)" stroke-width="1"/>
+      <circle cx="500" cy="80" r="1.2" fill="rgba(242,237,228,.4)"/><circle cx="800" cy="60" r="1" fill="rgba(242,237,228,.35)"/>
+      <circle cx="1100" cy="90" r="1" fill="rgba(242,237,228,.3)"/><circle cx="300" cy="100" r=".8" fill="rgba(242,237,228,.3)"/>
+    </svg></div>
+  </div>
+  <div class="s5 slide" role="img" aria-label="Starlit Coast · Ocean Panorama">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-top"></div>
+    <div class="slide-scene"><svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <path d="M400 0 Q500 300 600 450 Q700 600 800 900" fill="none" stroke="rgba(242,237,228,.03)" stroke-width="120" style="filter:blur(30px)"/>
+      <path d="M0 480 Q360 465 720 476 Q1080 487 1440 469" fill="none" stroke="rgba(196,169,107,.07)" stroke-width="1"/>
+      <path d="M0 900 L0 640 Q300 560 600 580 Q900 600 1200 560 Q1380 536 1440 550 L1440 900Z" fill="rgba(6,10,8,.8)"/>
+      <!-- Dense stars -->
+      <circle cx="60" cy="40" r="1" fill="rgba(242,237,228,.5)"/><circle cx="140" cy="95" r=".8" fill="rgba(242,237,228,.4)"/>
+      <circle cx="220" cy="30" r="1.2" fill="rgba(242,237,228,.45)"/><circle cx="310" cy="75" r="1" fill="rgba(242,237,228,.35)"/>
+      <circle cx="390" cy="20" r=".8" fill="rgba(242,237,228,.4)"/><circle cx="470" cy="60" r="1" fill="rgba(242,237,228,.3)"/>
+      <circle cx="560" cy="40" r="1.2" fill="rgba(242,237,228,.45)"/><circle cx="640" cy="90" r=".8" fill="rgba(242,237,228,.35)"/>
+      <circle cx="720" cy="25" r="1" fill="rgba(242,237,228,.4)"/><circle cx="800" cy="70" r="1" fill="rgba(242,237,228,.3)"/>
+      <circle cx="880" cy="35" r=".8" fill="rgba(242,237,228,.4)"/><circle cx="960" cy="85" r="1.2" fill="rgba(242,237,228,.45)"/>
+      <circle cx="1040" cy="20" r="1" fill="rgba(242,237,228,.35)"/><circle cx="1120" cy="65" r=".8" fill="rgba(242,237,228,.4)"/>
+      <circle cx="1200" cy="30" r="1" fill="rgba(242,237,228,.3)"/><circle cx="1280" cy="80" r="1.2" fill="rgba(242,237,228,.45)"/>
+      <circle cx="1360" cy="45" r="1" fill="rgba(242,237,228,.35)"/><circle cx="180" cy="170" r=".8" fill="rgba(242,237,228,.3)"/>
+      <circle cx="420" cy="150" r="1" fill="rgba(242,237,228,.35)"/><circle cx="680" cy="180" r=".8" fill="rgba(242,237,228,.3)"/>
+      <circle cx="950" cy="155" r="1" fill="rgba(242,237,228,.35)"/><circle cx="1210" cy="170" r=".8" fill="rgba(242,237,228,.3)"/>
+    </svg></div>
+  </div>
+
+  <div class="slide-horizon" id="slideHorizon" style="top:48%"></div>
+
+  <!-- Badge top-right -->
+  <div class="slide-badge" aria-hidden="true">
+    <div class="slide-badge-inner">
+      <div class="slide-badge-n" id="badgeN">01</div>
+      <div class="slide-badge-lbl">of 05</div>
+    </div>
+  </div>
+
+  <!-- Hero copy -->
+  <div class="hero-content">
+    <p class="hero-eyebrow">Coastal Luxury · Lombok, Indonesia</p>
+    <div class="hero-main">
+      <div>
+        <h1 class="hero-h1">Own the Future<br>of <em>Coastal<br>Living</em></h1>
+        <p class="hero-note" style="margin-top:20px;text-align:left">✦ Limited Founders Allocation Available</p>
+      </div>
+      <div class="hero-r">
+        <p class="hero-sub">A curated villa investment experience in Sekotong — thoughtfully positioned within an emerging coastal growth corridor for long-term value and elevated living.</p>
+        <div class="hero-btns">
+          <a href="#" class="btn-gold" onclick="gotoContact(event)">Request Investment Brief</a>
+          <a href="#" class="btn-ghost-w" onclick="switchTab('villas');scrollToTabs()">Explore Villas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls bottom-left -->
+  <div class="slide-ctrl" aria-label="Slideshow controls">
+    <div class="sdots" role="group" aria-label="Slide select">
+      <button class="sdot on" onclick="goSlide(0)" aria-label="Slide 1"></button>
+      <button class="sdot" onclick="goSlide(1)" aria-label="Slide 2"></button>
+      <button class="sdot" onclick="goSlide(2)" aria-label="Slide 3"></button>
+      <button class="sdot" onclick="goSlide(3)" aria-label="Slide 4"></button>
+      <button class="sdot" onclick="goSlide(4)" aria-label="Slide 5"></button>
+    </div>
+    <button class="sarr" onclick="moveSlide(-1)" aria-label="Previous">←</button>
+    <button class="sarr" onclick="moveSlide(1)" aria-label="Next">→</button>
+    <span class="sctr" id="sctr" aria-live="polite">01 / 05</span>
+    <button class="slide-pause" id="pauseBtn" onclick="togglePause()" aria-label="Pause slideshow">
+      <span class="pause-icon" id="pauseIcon">❚❚</span>
+      <span id="pauseLbl">Pause</span>
+    </button>
+  </div>
+
+  <!-- Caption bottom-right -->
+  <div class="slide-cap-wrap" aria-live="polite">
+    <span class="slide-cap-title" id="capTitle">Coastal Luxury · Sekotong Bay</span>
+    <span class="slide-cap-sub" id="capSub">West Lombok, Indonesia</span>
+  </div>
+
+  <!-- Progress bar bottom -->
+  <div class="slide-progress" aria-hidden="true">
+    <div class="slide-progress-fill" id="spFill"></div>
+  </div>
+</section>
+
+<!-- ══ TAB BAR ══ -->
+<nav id="tabbar" role="navigation" aria-label="Page sections">
+  <ul class="tab-ul" role="tablist">
+    <li role="presentation"><button class="tab-btn on" role="tab" aria-selected="true" onclick="switchTab('overview')">Overview</button></li>
+    <li role="presentation"><button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('villas')">Villa Types</button></li>
+    <li role="presentation"><button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('facilities')">Facilities</button></li>
+    <li role="presentation"><button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('gallery')">Gallery</button></li>
+    <li role="presentation"><button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('location')">Location</button></li>
+  </ul>
+</nav>
+
+<main id="page-main">
+
+<!-- ══════════ OVERVIEW ══════════ -->
+<section class="panel on" id="overview" role="tabpanel" aria-label="Overview">
+
+  <!-- STORY -->
+  <article class="story-wrap">
+    <div class="story-vis">
+      <div class="story-vis-bg">
+        <svg viewBox="0 0 700 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a2c30"/><stop offset="100%" stop-color="#0e1618"/>
+          </linearGradient></defs>
+          <rect width="700" height="900" fill="url(#seaG)"/>
+          <ellipse cx="350" cy="480" rx="280" ry="30" fill="rgba(196,169,107,.08)"/>
+          <rect x="0" y="480" width="700" height="420" fill="rgba(10,18,20,.6)"/>
+          <path d="M0 500 Q87 494 175 500 Q262 506 350 498 Q437 490 525 500 Q612 510 700 496" fill="none" stroke="rgba(196,169,107,.07)" stroke-width="1"/>
+          <path d="M0 530 Q100 524 200 530 Q300 536 400 525 Q500 514 600 526 Q650 531 700 522" fill="none" stroke="rgba(196,169,107,.05)" stroke-width="1"/>
+          <path d="M0 900 L0 560 Q80 480 180 500 Q240 510 280 540 Q300 560 300 900Z" fill="rgba(8,20,18,.8)"/>
+          <path d="M700 900 L700 520 Q620 460 540 480 Q480 495 450 540 Q430 570 430 900Z" fill="rgba(8,20,18,.7)"/>
+          <rect x="300" y="440" width="100" height="60" fill="rgba(10,16,14,.9)" rx="2"/>
+          <rect x="310" y="430" width="80" height="12" fill="rgba(10,16,14,.8)"/>
+          <rect x="320" y="455" width="15" height="20" fill="rgba(196,169,107,.15)"/>
+          <rect x="365" y="455" width="15" height="20" fill="rgba(196,169,107,.12)"/>
+          <rect x="280" y="505" width="140" height="35" fill="rgba(42,74,78,.3)" rx="2"/>
+          <ellipse cx="350" cy="522" rx="70" ry="17" fill="rgba(196,169,107,.05)"/>
+          <circle cx="100" cy="100" r="1.2" fill="rgba(242,237,228,.5)"/>
+          <circle cx="280" cy="60" r="1" fill="rgba(242,237,228,.4)"/>
+          <circle cx="480" cy="80" r="1.2" fill="rgba(242,237,228,.45)"/>
+          <circle cx="600" cy="120" r="1" fill="rgba(242,237,228,.35)"/>
+          <circle cx="180" cy="180" r=".8" fill="rgba(242,237,228,.3)"/>
+          <circle cx="550" cy="200" r="1" fill="rgba(242,237,228,.35)"/>
+          <circle cx="560" cy="140" r="14" fill="rgba(242,237,228,.07)"/>
+          <circle cx="556" cy="136" r="10" fill="rgba(242,237,228,.05)"/>
+          <line x1="40" y1="840" x2="80" y2="840" stroke="rgba(196,169,107,.5)" stroke-width="1"/>
+        </svg>
+      </div>
+      <figcaption class="story-vis-cap">Sekotong Coastline · West Lombok · Indonesia</figcaption>
+    </div>
+    <div class="story-text r">
+      <span class="eyebrow">Patria Bumi Artha</span>
+      <div class="rule g"></div>
+      <h2 class="disp">Crafted by Vision.<br><em>Built for Legacy.</em></h2>
+      <blockquote class="pull">"A carefully curated coastal destination designed to harmonise lifestyle, wellness, and future investment value."</blockquote>
+      <p class="bodytext" style="margin-bottom:28px">At Patria Bumi Artha, we believe true value is created through vision, thoughtful planning, and long-term stewardship. Nestled in the serene coastline of Sekotong, this development reflects our commitment to creating spaces where timeless design meets strategic opportunity.</p>
+      <a href="#" class="tlink" onclick="switchTab('villas');scrollToTabs()">Explore Villa Types</a>
+    </div>
+  </article>
+
+  <!-- WHY SEKOTONG -->
+  <section class="why-wrap">
+    <div class="why-hd">
+      <div>
+        <span class="eyebrow r">Location</span>
+        <div class="rule g r d1"></div>
+        <h2 class="disp lt r d1">Why Sekotong.<br><em>Why Now.</em></h2>
+      </div>
+      <p class="bodytext lt r d2">Sekotong is quietly emerging as one of Lombok's most compelling coastal destinations — defined by breathtaking ocean panoramas, untouched natural beauty, and increasing regional development momentum.</p>
+    </div>
+    <div class="why-cells">
+      <div class="wc r"><div class="wc-n">I</div><div class="wc-t">Coastal Growth Corridor</div><div class="wc-b">Positioned within Lombok's emerging western coastal zone — early and rare access to a destination still defining its premium character.</div></div>
+      <div class="wc r d1"><div class="wc-n">II</div><div class="wc-t">Sunset Hillside Position</div><div class="wc-b">Hillside topography affording panoramic sunset ocean views — a naturally scarce and geographically irreproducible asset.</div></div>
+      <div class="wc r d2"><div class="wc-n">III</div><div class="wc-t">Growing Tourism Ecosystem</div><div class="wc-b">Proximity to Lombok's expanding international infrastructure and sustained government-backed regional tourism investment.</div></div>
+    </div>
+  </section>
+
+  <!-- MASTERPLAN -->
+  <section class="mp-wrap">
+    <span class="eyebrow r">The Development</span>
+    <div class="rule g r d1"></div>
+    <h2 class="disp r d1">A Masterplan Designed<br>for <em>Elevated Living</em></h2>
+    <div class="mp-layout">
+      <div class="stats-col">
+        <div class="stat-item r d1"><div class="stat-n">25<sup>ha</sup></div><div><div class="stat-lbl">Curated Estate</div><div class="stat-sub">Master-planned coastal development</div></div></div>
+        <div class="stat-item r d2"><div class="stat-n">220</div><div><div class="stat-lbl">Private Villas</div><div class="stat-sub">Thoughtfully positioned community</div></div></div>
+        <div class="stat-item r d3"><div class="stat-n">3</div><div><div class="stat-lbl">Villa Types</div><div class="stat-sub">Type 200 · 300 · 400</div></div></div>
+        <a href="#" class="tlink r d4" style="margin-top:20px" onclick="switchTab('villas');scrollToTabs()">View Masterplan Detail</a>
+      </div>
+      <figure class="mp-vis r d2" aria-label="Masterplan site illustration">
+        <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+          <rect width="500" height="500" fill="#E8E1D4"/>
+          <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,.05)" stroke-width="1"/></pattern></defs>
+          <rect width="500" height="500" fill="url(#grid)"/>
+          <path d="M0 300 Q80 260 160 280 Q240 300 320 260 Q400 220 500 250 L500 500 L0 500Z" fill="rgba(42,74,78,.12)"/>
+          <path d="M0 310 Q80 270 160 290 Q240 310 320 270 Q400 230 500 260" fill="none" stroke="rgba(42,74,78,.3)" stroke-width="1.5"/>
+          <path d="M80 80 L380 80 L420 180 L400 380 L100 360 L60 200Z" fill="none" stroke="rgba(196,169,107,.4)" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <rect x="120" y="110" width="14" height="10" fill="rgba(58,55,48,.2)" rx="1"/><rect x="140" y="110" width="14" height="10" fill="rgba(58,55,48,.2)" rx="1"/>
+          <rect x="160" y="110" width="14" height="10" fill="rgba(58,55,48,.2)" rx="1"/><rect x="120" y="128" width="14" height="10" fill="rgba(58,55,48,.2)" rx="1"/>
+          <rect x="140" y="128" width="14" height="10" fill="rgba(196,169,107,.4)" rx="1"/><rect x="160" y="128" width="14" height="10" fill="rgba(58,55,48,.2)" rx="1"/>
+          <rect x="200" y="140" width="14" height="10" fill="rgba(58,55,48,.2)" rx="1"/><rect x="220" y="140" width="14" height="10" fill="rgba(58,55,48,.18)" rx="1"/>
+          <rect x="240" y="140" width="14" height="10" fill="rgba(196,169,107,.35)" rx="1"/><rect x="200" y="158" width="14" height="10" fill="rgba(58,55,48,.2)" rx="1"/>
+          <rect x="280" y="120" width="14" height="10" fill="rgba(58,55,48,.18)" rx="1"/><rect x="300" y="120" width="14" height="10" fill="rgba(58,55,48,.2)" rx="1"/>
+          <rect x="320" y="120" width="14" height="10" fill="rgba(196,169,107,.3)" rx="1"/>
+          <path d="M80 200 Q200 220 380 200" fill="none" stroke="rgba(200,191,176,.6)" stroke-width="4"/>
+          <path d="M200 80 L200 360" fill="none" stroke="rgba(200,191,176,.5)" stroke-width="3"/>
+          <path d="M300 80 L300 280" fill="none" stroke="rgba(200,191,176,.4)" stroke-width="2"/>
+          <ellipse cx="240" cy="240" rx="30" ry="18" fill="rgba(42,74,78,.25)" stroke="rgba(42,74,78,.4)" stroke-width="1"/>
+          <circle cx="440" cy="80" r="20" fill="none" stroke="rgba(196,169,107,.3)" stroke-width="1"/>
+          <line x1="440" y1="62" x2="440" y2="98" stroke="rgba(58,55,48,.3)" stroke-width="1"/>
+          <line x1="422" y1="80" x2="458" y2="80" stroke="rgba(58,55,48,.3)" stroke-width="1"/>
+          <text x="440" y="56" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(196,169,107,.6)">N</text>
+          <line x1="60" y1="440" x2="160" y2="440" stroke="rgba(58,55,48,.3)" stroke-width="1"/>
+          <text x="60" y="435" font-family="sans-serif" font-size="7" fill="rgba(58,55,48,.4)">0</text>
+          <text x="155" y="435" font-family="sans-serif" font-size="7" fill="rgba(58,55,48,.4)">500m</text>
+          <text x="250" y="470" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(58,55,48,.35)" letter-spacing="2">SITE PLAN — PATRIA PARADISE VILLA</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- INVESTMENT -->
+  <section class="inv-wrap">
+    <span class="eyebrow r">Investment</span>
+    <div class="rule g r d1"></div>
+    <h2 class="disp lt r d1">A Strategic <em>Opportunity</em></h2>
+    <p class="bodytext lt r d2" style="margin-top:18px;max-width:580px">With a limited founders allocation available, this opportunity offers discerning investors the ability to position themselves early within a destination poised for future transformation.</p>
+    <div class="inv-cards">
+      <div class="ic r d1"><div class="ic-lbl">Villa Type</div><div class="ic-val">Type 300</div><div class="ic-sub">Luxury private villa</div></div>
+      <div class="ic hl r d2"><div class="ic-lbl">Starting Investment</div><div class="ic-val">IDR 8.5B</div><div class="ic-sub">Founders allocation</div></div>
+      <div class="ic r d3"><div class="ic-lbl">Availability</div><div class="ic-val">Limited</div><div class="ic-sub">Early phase only</div></div>
+      <div class="ic r d4"><div class="ic-lbl">Positioning</div><div class="ic-val">Coastal<br>Luxury</div><div class="ic-sub">Emerging premium corridor</div></div>
+    </div>
+    <div style="margin-top:44px;display:flex;gap:14px;align-items:center;flex-wrap:wrap" class="r d3">
+      <a href="#" class="btn-gold" onclick="gotoContact(event)">Request Full Investment Brief</a>
+      <span style="font-family:var(--sans);font-size:11px;font-weight:200;color:var(--taupe);letter-spacing:.05em">Confidential presentation upon registration</span>
+    </div>
+  </section>
+
+  <!-- LIFESTYLE -->
+  <section class="life-wrap">
+    <div class="life-vis r">
+      <div class="life-vis-bg">
+        <svg viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="700" height="600" fill="rgba(19,30,32,.95)"/>
+          <rect x="100" y="300" width="500" height="150" fill="rgba(42,74,78,.35)" rx="3"/>
+          <path d="M100 320 Q350 310 600 320 Q350 330 100 320Z" fill="rgba(196,169,107,.04)"/>
+          <path d="M100 345 Q350 335 600 345 Q350 355 100 345Z" fill="rgba(196,169,107,.03)"/>
+          <rect x="200" y="180" width="300" height="120" fill="rgba(14,22,20,.9)" rx="2"/>
+          <rect x="210" y="170" width="280" height="12" fill="rgba(14,22,20,.8)"/>
+          <rect x="230" y="198" width="40" height="55" fill="rgba(196,169,107,.18)" rx="1"/>
+          <rect x="290" y="198" width="40" height="55" fill="rgba(196,169,107,.22)" rx="1"/>
+          <rect x="350" y="198" width="40" height="55" fill="rgba(196,169,107,.16)" rx="1"/>
+          <rect x="410" y="198" width="40" height="55" fill="rgba(196,169,107,.2)" rx="1"/>
+          <line x1="140" y1="450" x2="140" y2="200" stroke="rgba(30,40,30,.8)" stroke-width="8"/>
+          <ellipse cx="140" cy="200" rx="50" ry="30" fill="rgba(20,40,20,.6)" transform="rotate(-15 140 200)"/>
+          <ellipse cx="140" cy="200" rx="45" ry="25" fill="rgba(20,40,20,.5)" transform="rotate(20 140 200)"/>
+          <line x1="560" y1="450" x2="570" y2="220" stroke="rgba(30,40,30,.7)" stroke-width="6"/>
+          <ellipse cx="570" cy="220" rx="40" ry="25" fill="rgba(20,40,20,.5)" transform="rotate(-10 570 220)"/>
+          <circle cx="200" cy="60" r="1" fill="rgba(242,237,228,.5)"/>
+          <circle cx="450" cy="40" r="1.2" fill="rgba(242,237,228,.4)"/>
+          <circle cx="600" cy="80" r="1" fill="rgba(242,237,228,.35)"/>
+          <path d="M0 480 Q175 472 350 478 Q525 484 700 472" fill="none" stroke="rgba(196,169,107,.08)" stroke-width="1"/>
+        </svg>
+      </div>
+      <p class="life-vis-cap">Private Pool Villa · Patria Paradise Estate</p>
+    </div>
+    <div class="life-text">
+      <span class="eyebrow r">The Experience</span>
+      <div class="rule g r d1"></div>
+      <h2 class="disp r d1">Where Serenity<br>Meets <em>Prestige</em></h2>
+      <p class="bodytext r d2" style="margin-top:22px;margin-bottom:20px">Wake up to panoramic ocean views, experience uninterrupted sunsets, and embrace a lifestyle designed around privacy, wellness, and timeless sophistication.</p>
+      <p class="bodytext r d3">Patria Paradise Villa is not simply a residence — it is an invitation to experience elevated coastal living.</p>
+      <a href="#" class="tlink r d4" style="margin-top:32px" onclick="switchTab('facilities');scrollToTabs()">Explore Facilities</a>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust-wrap">
+    <span class="eyebrow r">Transparency</span>
+    <div class="rule g r d1"></div>
+    <h2 class="disp r d1">Confidence Through <em>Clarity</em></h2>
+    <div class="trust-layout">
+      <div class="trust-list">
+        <div class="ti r d1"><div class="ti-mark">—</div><div><div class="ti-t">Development Timeline</div><div class="ti-b">Clear phased roadmap with milestone transparency, shared directly with registered investors upon request.</div></div></div>
+        <div class="ti r d2"><div class="ti-mark">—</div><div><div class="ti-t">Land Readiness</div><div class="ti-b">Full land status documentation accessible through our private investor consultation process.</div></div></div>
+        <div class="ti r d3"><div class="ti-mark">—</div><div><div class="ti-t">Legal Documentation</div><div class="ti-b">Comprehensive legal readiness package provided to qualified investors at the appropriate stage.</div></div></div>
+        <div class="ti r d4"><div class="ti-mark">—</div><div><div class="ti-t">Private Consultation</div><div class="ti-b">One-on-one sessions with our dedicated investment team, available at your convenience, worldwide.</div></div></div>
+      </div>
+      <div class="trust-q r d2">
+        <blockquote class="trust-bq">"Trust, built<br>through openness."</blockquote>
+        <p class="trust-byline">— Patria Bumi Artha · Investment Commitment</p>
+        <p class="bodytext lt" style="margin-bottom:32px;font-size:15px">We understand that meaningful investments begin with clarity. That is why every conversation with Patria begins with full transparency.</p>
+        <a href="#" class="tlink lt" onclick="gotoContact(event)">Begin Your Journey</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDERS -->
+  <section class="founders-wrap">
+    <svg class="founders-deco" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="40" y="40" width="720" height="520" fill="none" stroke="white" stroke-width="1"/>
+      <rect x="60" y="60" width="680" height="480" fill="none" stroke="white" stroke-width=".5"/>
+      <line x1="400" y1="40" x2="400" y2="60" stroke="white" stroke-width="1"/>
+      <line x1="400" y1="540" x2="400" y2="560" stroke="white" stroke-width="1"/>
+      <line x1="40" y1="300" x2="60" y2="300" stroke="white" stroke-width="1"/>
+      <line x1="740" y1="300" x2="760" y2="300" stroke="white" stroke-width="1"/>
+    </svg>
+    <div class="founders-inner">
+      <div class="founders-orn r"></div>
+      <h2 class="founders-h r d1">Founders <em>Allocation</em></h2>
+      <p class="founders-body r d2">A limited number of villa opportunities are available during the initial phase of Patria Paradise Villa. Designed for early strategic participants seeking access to one of Lombok's emerging coastal destinations.</p>
+      <div class="founders-orn-b r d3"></div>
+      <a href="#" class="btn-gold r d3" onclick="gotoContact(event)">Request Allocation Availability</a>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="form-wrap" id="contact">
+    <div class="form-layout">
+      <div class="r">
+        <span class="eyebrow">Private Access</span>
+        <div class="rule g"></div>
+        <h2 class="disp">Begin Your<br><em>Investment Journey</em></h2>
+        <p class="bodytext" style="margin-top:18px">Complete the form to receive our confidential investment presentation and schedule a private consultation with our team.</p>
+        <address style="font-style:normal">
+          <div class="ci-lbl">WhatsApp</div><div class="ci-val">+62 xxx xxxx xxxx</div>
+          <div class="ci-lbl">Email</div><div class="ci-val">invest@patriaparadisevilla.com</div>
+          <div class="ci-lbl">Office</div><div class="ci-val">Mataram, Lombok, Indonesia</div>
+        </address>
+      </div>
+      <div class="r d1">
+        <div class="frow">
+          <div class="field"><label class="fl" for="fname">First Name</label><input id="fname" type="text" class="fi" placeholder="First name"></div>
+          <div class="field"><label class="fl" for="lname">Last Name</label><input id="lname" type="text" class="fi" placeholder="Last name"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label class="fl" for="femail">Email</label><input id="femail" type="email" class="fi" placeholder="your@email.com"></div>
+          <div class="field"><label class="fl" for="fwa">WhatsApp</label><input id="fwa" type="tel" class="fi" placeholder="+62 xxx xxxx"></div>
+        </div>
+        <div class="field"><label class="fl" for="fcountry">Country of Residence</label>
+          <select id="fcountry" class="fs"><option value="">Select country</option><option>Australia</option><option>Singapore</option><option>United Kingdom</option><option>United States</option><option>United Arab Emirates</option><option>Hong Kong</option><option>Netherlands</option><option>Japan</option><option>China</option><option>Malaysia</option><option>Other</option></select>
+        </div>
+        <div class="field"><label class="fl" for="fobj">Investment Objective</label>
+          <select id="fobj" class="fs"><option value="">Select objective</option><option>Capital Appreciation</option><option>Rental Yield</option><option>Personal Use & Investment</option><option>Portfolio Diversification</option></select>
+        </div>
+        <div class="frow">
+          <div class="field"><label class="fl" for="focc">Occupation</label><input id="focc" type="text" class="fi" placeholder="Your occupation"></div>
+          <div class="field"><label class="fl" for="fbudget">Budget Range</label>
+            <select id="fbudget" class="fs"><option value="">Select range</option><option>IDR 5.5 – 8.5 Billion</option><option>IDR 8.5 – 12 Billion</option><option>IDR 12 Billion +</option></select>
+          </div>
+        </div>
+        <button class="fsub" id="fsub" onclick="handleForm()">Request Private Access</button>
+        <p class="ffine">Your information is held in strict confidence and will not be shared.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ══════════ VILLAS ══════════ -->
+<section class="panel" id="villas" role="tabpanel" aria-label="Villa Types">
+  <div class="villa-hband">
+    <span class="eyebrow">Villa Types</span>
+    <div style="width:32px;height:1px;background:var(--gold);margin:16px 0 24px"></div>
+    <h2 class="disp lt">Choose Your <em>Private Retreat</em></h2>
+    <p style="font-family:var(--body);font-size:16px;font-style:italic;color:var(--stone);margin-top:14px;max-width:500px;line-height:1.75">Three distinct typologies — each designed with the same commitment to coastal luxury, tailored to different scales of private living.</p>
+    <div class="vsw-row" style="margin-top:36px">
+      <button class="vsw on" onclick="switchVilla('v200',this)">Type 200</button>
+      <button class="vsw" onclick="switchVilla('v300',this)">Type 300 <span style="font-size:8px;color:var(--gold-l)">★ Flagship</span></button>
+      <button class="vsw" onclick="switchVilla('v400',this)">Type 400</button>
+    </div>
+  </div>
+
+  <div class="vpanel on" id="v200">
+    <div class="villa-detail">
+      <figure class="villa-vis" aria-label="Type 200 Garden Villa">
+        <div class="villa-vis-bg v200-bg"></div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 600 560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <ellipse cx="300" cy="300" rx="200" ry="120" fill="rgba(42,74,78,.15)"/>
+          <rect x="180" y="220" width="240" height="140" fill="none" stroke="rgba(196,169,107,.15)" stroke-width="1"/>
+          <rect x="190" y="230" width="220" height="120" fill="none" stroke="rgba(196,169,107,.08)" stroke-width="1"/>
+          <rect x="210" y="370" width="180" height="60" fill="rgba(42,74,78,.2)" stroke="rgba(42,74,78,.3)" stroke-width="1" rx="2"/>
+          <line x1="0" y1="420" x2="600" y2="420" stroke="rgba(196,169,107,.06)" stroke-width="1"/>
+        </svg>
+        <div class="villa-fp">200</div>
+        <div class="villa-vis-lbl">Type 200 · Garden Villa</div>
+      </figure>
+      <div class="villa-info">
+        <h2 class="villa-name">Type 200<br><em>Garden Villa</em></h2>
+        <p class="villa-tag">An intimate coastal sanctuary — perfectly scaled for the discerning couple or small family.</p>
+        <div class="villa-price-blk"><span class="vp-lbl">Starting From</span><span class="vp-val">IDR 5.5 Billion</span><span class="vp-note">Founders allocation</span></div>
+        <div class="spec-t">
+          <div class="spec-r"><span class="spec-k">Land Area</span><span class="spec-v">±200 m²</span></div>
+          <div class="spec-r"><span class="spec-k">Building Area</span><span class="spec-v">±120 m²</span></div>
+          <div class="spec-r"><span class="spec-k">Bedrooms</span><span class="spec-v">2 Bedrooms</span></div>
+          <div class="spec-r"><span class="spec-k">Bathrooms</span><span class="spec-v">2 En-suite</span></div>
+          <div class="spec-r"><span class="spec-k">Pool</span><span class="spec-v">Private Plunge Pool</span></div>
+          <div class="spec-r"><span class="spec-k">View</span><span class="spec-v">Garden / Partial Ocean</span></div>
+        </div>
+        <div class="feat-g">
+          <div class="feat-i">Open-plan living</div><div class="feat-i">Private garden</div>
+          <div class="feat-i">Plunge pool</div><div class="feat-i">Smart home system</div>
+          <div class="feat-i">Premium finishes</div><div class="feat-i">Covered terrace</div>
+        </div>
+        <div class="villa-cta-row">
+          <a href="#" class="btn-gold" onclick="gotoContact(event)">Request Details</a>
+          <a href="#" class="btn-g" onclick="switchVilla('v300',document.querySelectorAll('.vsw')[1])">View Type 300 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vpanel" id="v300">
+    <div class="villa-detail">
+      <figure class="villa-vis" aria-label="Type 300 Luxury Villa Flagship">
+        <div class="villa-vis-bg v300-bg"></div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 600 560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <ellipse cx="300" cy="320" rx="240" ry="150" fill="rgba(196,169,107,.07)"/>
+          <rect x="150" y="200" width="300" height="160" fill="none" stroke="rgba(196,169,107,.18)" stroke-width="1.5"/>
+          <rect x="160" y="210" width="280" height="140" fill="none" stroke="rgba(196,169,107,.1)" stroke-width="1"/>
+          <rect x="180" y="370" width="240" height="70" fill="rgba(42,74,78,.22)" stroke="rgba(42,74,78,.35)" stroke-width="1" rx="2"/>
+          <ellipse cx="300" cy="405" rx="120" ry="35" fill="rgba(196,169,107,.04)"/>
+          <line x1="0" y1="440" x2="600" y2="440" stroke="rgba(196,169,107,.08)" stroke-width="1"/>
+        </svg>
+        <div class="villa-fp">300</div>
+        <div class="villa-vis-lbl">Type 300 · Flagship Luxury Villa</div>
+      </figure>
+      <div class="villa-info">
+        <h2 class="villa-name">Type 300<br><em>Luxury Villa — Flagship</em></h2>
+        <p class="villa-tag">The definitive Patria experience — panoramic ocean views, generous living, and refined privacy.</p>
+        <div class="villa-price-blk"><span class="vp-lbl">Starting From</span><span class="vp-val">IDR 8.5 Billion</span><span class="vp-note">Founders allocation · limited units</span></div>
+        <div class="spec-t">
+          <div class="spec-r"><span class="spec-k">Land Area</span><span class="spec-v">±300 m²</span></div>
+          <div class="spec-r"><span class="spec-k">Building Area</span><span class="spec-v">±180 m²</span></div>
+          <div class="spec-r"><span class="spec-k">Bedrooms</span><span class="spec-v">3 — 4 Bedrooms</span></div>
+          <div class="spec-r"><span class="spec-k">Bathrooms</span><span class="spec-v">All En-suite</span></div>
+          <div class="spec-r"><span class="spec-k">Pool</span><span class="spec-v">Private Infinity Pool</span></div>
+          <div class="spec-r"><span class="spec-k">View</span><span class="spec-v">Ocean · Sunset Facing</span></div>
+          <div class="spec-r"><span class="spec-k">Kitchen</span><span class="spec-v">Full Equipped</span></div>
+          <div class="spec-r"><span class="spec-k">Smart Systems</span><span class="spec-v">Integrated Smart Home</span></div>
+        </div>
+        <div class="feat-g">
+          <div class="feat-i">Infinity pool</div><div class="feat-i">Ocean-view terrace</div>
+          <div class="feat-i">Natural stone & timber</div><div class="feat-i">Smart home</div>
+          <div class="feat-i">Full kitchen</div><div class="feat-i">Outdoor dining</div>
+          <div class="feat-i">Staff quarters option</div><div class="feat-i">Landscaped garden</div>
+        </div>
+        <div class="villa-cta-row">
+          <a href="#" class="btn-gold" onclick="gotoContact(event)">Request Allocation</a>
+          <a href="#" class="btn-g" onclick="switchVilla('v400',document.querySelectorAll('.vsw')[2])">View Type 400 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vpanel" id="v400">
+    <div class="villa-detail">
+      <figure class="villa-vis" aria-label="Type 400 Estate Villa">
+        <div class="villa-vis-bg v400-bg"></div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 600 560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <ellipse cx="300" cy="300" rx="260" ry="160" fill="rgba(42,74,78,.12)"/>
+          <rect x="120" y="180" width="360" height="180" fill="none" stroke="rgba(196,169,107,.2)" stroke-width="1.5"/>
+          <rect x="130" y="190" width="340" height="160" fill="none" stroke="rgba(196,169,107,.1)" stroke-width="1"/>
+          <rect x="140" y="370" width="320" height="80" fill="rgba(42,74,78,.2)" stroke="rgba(42,74,78,.3)" stroke-width="1" rx="2"/>
+          <rect x="240" y="450" width="80" height="30" fill="rgba(42,74,78,.15)" rx="1"/>
+          <line x1="0" y1="455" x2="600" y2="455" stroke="rgba(196,169,107,.07)" stroke-width="1"/>
+        </svg>
+        <div class="villa-fp">400</div>
+        <div class="villa-vis-lbl">Type 400 · Estate Villa</div>
+      </figure>
+      <div class="villa-info">
+        <h2 class="villa-name">Type 400<br><em>Estate Villa</em></h2>
+        <p class="villa-tag">The ultimate expression of coastal living — generous proportions, commanding views, and complete privacy.</p>
+        <div class="villa-price-blk"><span class="vp-lbl">Starting From</span><span class="vp-val">IDR 12 Billion</span><span class="vp-note">Select allocation · by appointment</span></div>
+        <div class="spec-t">
+          <div class="spec-r"><span class="spec-k">Land Area</span><span class="spec-v">±400 m²</span></div>
+          <div class="spec-r"><span class="spec-k">Building Area</span><span class="spec-v">±250 m²</span></div>
+          <div class="spec-r"><span class="spec-k">Bedrooms</span><span class="spec-v">4 — 5 Bedrooms</span></div>
+          <div class="spec-r"><span class="spec-k">Bathrooms</span><span class="spec-v">All En-suite + Guest</span></div>
+          <div class="spec-r"><span class="spec-k">Pool</span><span class="spec-v">Grand Infinity Pool + Bar</span></div>
+          <div class="spec-r"><span class="spec-k">View</span><span class="spec-v">360° Ocean Panorama</span></div>
+          <div class="spec-r"><span class="spec-k">Level</span><span class="spec-v">Double Storey Option</span></div>
+        </div>
+        <div class="feat-g">
+          <div class="feat-i">Grand infinity pool</div><div class="feat-i">Pool bar</div>
+          <div class="feat-i">Home theatre option</div><div class="feat-i">Staff quarters</div>
+          <div class="feat-i">Private driveway</div><div class="feat-i">Wine storage</div>
+          <div class="feat-i">360° views</div><div class="feat-i">Bespoke interiors</div>
+        </div>
+        <div class="villa-cta-row">
+          <a href="#" class="btn-gold" onclick="gotoContact(event)">Enquire by Appointment</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="avail-band">
+    <div class="av-i"><div class="av-dot a"></div><span class="av-lbl">Available <span class="av-num">142</span></span></div>
+    <div class="av-i"><div class="av-dot r"></div><span class="av-lbl">Reserved <span class="av-num">48</span></span></div>
+    <div class="av-i"><div class="av-dot s"></div><span class="av-lbl">Sold <span class="av-num">30</span></span></div>
+    <a href="#" class="tlink" onclick="gotoContact(event)" style="font-size:9px">Check specific unit availability →</a>
+  </div>
+</section>
+
+<!-- ══════════ FACILITIES ══════════ -->
+<section class="panel" id="facilities" role="tabpanel" aria-label="Facilities">
+  <div class="fac-hband">
+    <div class="fac-intro">
+      <div>
+        <span class="eyebrow">Resort Facilities</span>
+        <div style="width:32px;height:1px;background:var(--gold);margin:16px 0 24px"></div>
+        <h2 class="disp lt">World-Class <em>Amenities</em></h2>
+      </div>
+      <p class="bodytext lt">Every element of Patria Paradise Villa has been designed to support a life of ease, wellness, and quiet sophistication.</p>
+    </div>
+    <div class="fac-grid">
+      <div class="fac-c r"><div class="fac-icon"><svg viewBox="0 0 52 52" fill="none"><ellipse cx="26" cy="32" rx="18" ry="10" stroke="rgba(196,169,107,.5)" stroke-width="1"/><path d="M8 32 Q14 26 26 28 Q38 30 44 32" stroke="rgba(196,169,107,.4)" stroke-width="1" fill="none"/><line x1="26" y1="8" x2="26" y2="22" stroke="rgba(196,169,107,.3)" stroke-width="1"/></svg></div><h3 class="fac-t">Infinity Edge<br>Community Pool</h3><p class="fac-b">A resort-scale infinity pool overlooking the ocean horizon — the social heart of the estate.</p><span class="fac-tag">Communal</span></div>
+      <div class="fac-c r d1"><div class="fac-icon"><svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="22" r="10" stroke="rgba(196,169,107,.5)" stroke-width="1"/><path d="M16 42 Q20 34 26 32 Q32 34 36 42" stroke="rgba(196,169,107,.4)" stroke-width="1" fill="none"/></svg></div><h3 class="fac-t">Wellness &<br>Spa Centre</h3><p class="fac-b">A dedicated wellness pavilion offering treatment rooms and curated spa therapies from local traditions.</p><span class="fac-tag">Premium</span></div>
+      <div class="fac-c r d2"><div class="fac-icon"><svg viewBox="0 0 52 52" fill="none"><rect x="10" y="18" width="32" height="22" stroke="rgba(196,169,107,.5)" stroke-width="1" rx="1"/><path d="M10 24 L42 24" stroke="rgba(196,169,107,.3)" stroke-width="1"/></svg></div><h3 class="fac-t">Fine Dining<br>Restaurant</h3><p class="fac-b">Contemporary Indonesian coastal cuisine alongside an international wine and cocktail programme.</p><span class="fac-tag">Residents</span></div>
+      <div class="fac-c r d1"><div class="fac-icon"><svg viewBox="0 0 52 52" fill="none"><rect x="14" y="10" width="24" height="32" stroke="rgba(196,169,107,.5)" stroke-width="1" rx="1"/><line x1="19" y1="18" x2="33" y2="18" stroke="rgba(196,169,107,.3)" stroke-width="1"/><line x1="19" y1="24" x2="33" y2="24" stroke="rgba(196,169,107,.3)" stroke-width="1"/></svg></div><h3 class="fac-t">Fitness<br>Pavilion</h3><p class="fac-b">A fully equipped open-air fitness centre with ocean views for training and mindful movement.</p><span class="fac-tag">Communal</span></div>
+      <div class="fac-c r d2"><div class="fac-icon"><svg viewBox="0 0 52 52" fill="none"><path d="M26 10 L26 42 M14 22 L38 22 M10 34 Q18 28 26 30 Q34 32 42 28" stroke="rgba(196,169,107,.45)" stroke-width="1" fill="none"/></svg></div><h3 class="fac-t">Yoga &<br>Meditation Deck</h3><p class="fac-b">An elevated ocean-facing deck built for morning practice and private contemplation.</p><span class="fac-tag">Wellness</span></div>
+      <div class="fac-c r d3"><div class="fac-icon"><svg viewBox="0 0 52 52" fill="none"><path d="M8 38 Q16 28 26 30 Q36 32 44 26" stroke="rgba(196,169,107,.5)" stroke-width="1.5" fill="none"/><circle cx="26" cy="18" r="6" stroke="rgba(196,169,107,.4)" stroke-width="1"/></svg></div><h3 class="fac-t">Beach Club<br>& Lounge</h3><p class="fac-b">A residents-only beach club with sun loungers and direct coastal access.</p><span class="fac-tag">Exclusive</span></div>
+    </div>
+  </div>
+
+  <section class="well-wrap">
+    <span class="eyebrow r">Wellness</span>
+    <div class="rule g r d1"></div>
+    <h2 class="disp r d1">A Life Centred<br>on <em>Wellbeing</em></h2>
+    <div class="well-layout">
+      <figure class="well-vis r">
+        <div class="well-vis-bg">
+          <svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="600" height="450" fill="rgba(13,22,24,.95)"/>
+            <ellipse cx="300" cy="280" rx="160" ry="80" fill="rgba(42,74,78,.4)" stroke="rgba(42,74,78,.3)" stroke-width="1"/>
+            <ellipse cx="300" cy="280" rx="140" ry="68" fill="rgba(42,74,78,.2)"/>
+            <rect x="100" y="200" width="400" height="160" fill="none" stroke="rgba(200,191,176,.1)" stroke-width="1" rx="2"/>
+            <line x1="160" y1="200" x2="160" y2="180" stroke="rgba(242,237,228,.3)" stroke-width="2"/>
+            <circle cx="160" cy="178" r="3" fill="rgba(196,169,107,.6)"/>
+            <line x1="440" y1="200" x2="440" y2="180" stroke="rgba(242,237,228,.3)" stroke-width="2"/>
+            <circle cx="440" cy="178" r="3" fill="rgba(196,169,107,.6)"/>
+            <circle cx="100" cy="60" r="1" fill="rgba(242,237,228,.4)"/><circle cx="300" cy="40" r="1.2" fill="rgba(242,237,228,.35)"/><circle cx="500" cy="70" r="1" fill="rgba(242,237,228,.4)"/>
+          </svg>
+        </div>
+        <figcaption class="well-vis-lbl">Wellness Spa · Hydrotherapy</figcaption>
+      </figure>
+      <div>
+        <div class="wf r d1"><span class="wf-icon">◈</span><div><div class="wf-t">Spa & Treatment Rooms</div><div class="wf-b">Four private treatment rooms offering massages, traditional Balinese and Sasak therapies.</div></div></div>
+        <div class="wf r d2"><span class="wf-icon">〜</span><div><div class="wf-t">Hydrotherapy & Steam</div><div class="wf-b">Steam room, cold plunge, and relaxation pool for deep recovery.</div></div></div>
+        <div class="wf r d3"><span class="wf-icon">△</span><div><div class="wf-t">Yoga & Breathwork</div><div class="wf-b">Daily guided sessions on the ocean-view yoga deck.</div></div></div>
+        <div class="wf r d4"><span class="wf-icon">✦</span><div><div class="wf-t">Wellness Concierge</div><div class="wf-b">A dedicated concierge to curate personalised wellness programmes.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc-wrap">
+    <span class="eyebrow r">Concierge & Services</span>
+    <div class="rule g r d1"></div>
+    <h2 class="disp r d1">Seamless <em>Service</em></h2>
+    <div class="svc-grid">
+      <div class="svc r d1"><h3 class="svc-t">Estate Concierge</h3><p class="svc-b">24/7 dedicated team for transfers, reservations, private events, and daily needs.</p><span class="svc-tag">24 / 7</span></div>
+      <div class="svc r d2"><h3 class="svc-t">Villa Management</h3><p class="svc-b">Full-service property management covering maintenance and rental, available as an option.</p><span class="svc-tag">Optional</span></div>
+      <div class="svc r d3"><h3 class="svc-t">In-Villa Dining</h3><p class="svc-b">Private chef and dining service available upon request, from breakfasts to dinner parties.</p><span class="svc-tag">On Request</span></div>
+      <div class="svc r d4"><h3 class="svc-t">Security & Privacy</h3><p class="svc-b">Gated estate with 24-hour security and a dedicated team ensuring complete peace of mind.</p><span class="svc-tag">Always On</span></div>
+    </div>
+  </section>
+
+  <section class="out-wrap">
+    <div class="out-layout">
+      <div>
+        <span class="eyebrow r">Outdoor & Recreation</span>
+        <div class="rule g r d1"></div>
+        <h2 class="disp lt r d1">Nature as <em>Amenity</em></h2>
+        <div style="margin-top:32px">
+          <div class="ol-i r d1"><div class="ol-n">I</div><div><div class="ol-t">Coastal Walking Trails</div><div class="ol-b">3km of curated paths through the hillside landscape, with ocean viewpoints.</div></div></div>
+          <div class="ol-i r d2"><div class="ol-n">II</div><div><div class="ol-t">Water Sports Centre</div><div class="ol-b">Snorkelling, kayaking, paddleboarding, and sunset sailing excursions.</div></div></div>
+          <div class="ol-i r d3"><div class="ol-n">III</div><div><div class="ol-t">Children's Play & Pool</div><div class="ol-b">Dedicated family zone with shallow pool and supervised activities.</div></div></div>
+          <div class="ol-i r d4"><div class="ol-n">IV</div><div><div class="ol-t">Sunset Pavilion</div><div class="ol-b">A hilltop pavilion offering the finest sunset views on the estate.</div></div></div>
+        </div>
+      </div>
+      <figure class="out-vis r d2">
+        <div class="out-vis-bg">
+          <svg viewBox="0 0 500 650" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="500" height="650" fill="rgba(10,18,18,.95)"/>
+            <path d="M0 650 L0 400 Q100 320 200 340 Q300 360 350 300 Q400 240 500 260 L500 650Z" fill="rgba(15,35,25,.8)"/>
+            <path d="M50 640 Q120 550 200 480 Q280 410 350 380" fill="none" stroke="rgba(196,169,107,.12)" stroke-width="3" stroke-dasharray="8,6"/>
+            <circle cx="150" cy="320" r="30" fill="rgba(15,45,20,.7)"/><circle cx="280" cy="280" r="25" fill="rgba(15,45,20,.6)"/>
+            <circle cx="80" cy="60" r="1" fill="rgba(242,237,228,.4)"/><circle cx="250" cy="40" r="1.2" fill="rgba(242,237,228,.35)"/>
+            <line x1="0" y1="240" x2="500" y2="240" stroke="rgba(196,169,107,.06)" stroke-width="1"/>
+          </svg>
+        </div>
+        <figcaption class="out-vis-lbl">Coastal Walking Trail</figcaption>
+      </figure>
+    </div>
+  </section>
+</section>
+
+<!-- ══════════ GALLERY ══════════ -->
+<section class="panel" id="gallery" role="tabpanel" aria-label="Gallery">
+  <div class="gal-top">
+    <span class="eyebrow">Gallery</span>
+    <div style="width:32px;height:1px;background:var(--gold);margin:16px 0 24px"></div>
+    <h2 class="disp">Visual <em>Impressions</em></h2>
+    <div class="gal-cats" role="group" aria-label="Gallery categories">
+      <button class="gcat on" onclick="filterGal('all',this)">All</button>
+      <button class="gcat" onclick="filterGal('exterior',this)">Exterior</button>
+      <button class="gcat" onclick="filterGal('interior',this)">Interior</button>
+      <button class="gcat" onclick="filterGal('lifestyle',this)">Lifestyle</button>
+      <button class="gcat" onclick="filterGal('location',this)">Location</button>
+    </div>
+  </div>
+  <div class="masonry" id="masonry" role="list">
+    <figure class="mi" data-cat="exterior"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Villa Exterior · Sunset</figcaption></figure>
+    <figure class="mi" data-cat="interior"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Master Bedroom Suite</figcaption></figure>
+    <figure class="mi" data-cat="lifestyle"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Infinity Pool · Dusk</figcaption></figure>
+    <figure class="mi" data-cat="location"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Sekotong Coastline · Aerial</figcaption></figure>
+    <figure class="mi" data-cat="interior"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Living Area · Natural Light</figcaption></figure>
+    <figure class="mi" data-cat="exterior"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Villa Garden · Morning</figcaption></figure>
+    <figure class="mi" data-cat="lifestyle"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Wellness Pavilion</figcaption></figure>
+    <figure class="mi" data-cat="location"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Sunset · Ocean Panorama</figcaption></figure>
+    <figure class="mi" data-cat="interior"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Kitchen & Dining</figcaption></figure>
+    <figure class="mi" data-cat="exterior"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Pool Terrace · Twilight</figcaption></figure>
+    <figure class="mi" data-cat="lifestyle"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Beach Club</figcaption></figure>
+    <figure class="mi" data-cat="location"><div class="mi-bg"><div class="mi-overlay"></div></div><figcaption class="mi-cap">Hillside · Drone</figcaption></figure>
+  </div>
+</section>
+
+<!-- ══════════ LOCATION ══════════ -->
+<section class="panel" id="location" role="tabpanel" aria-label="Location">
+  <div class="loc-top">
+    <div class="loc-intro">
+      <div>
+        <span class="eyebrow r">Location</span>
+        <div class="rule g r d1"></div>
+        <h2 class="disp r d1">Sekotong,<br><em>West Lombok</em></h2>
+        <p class="bodytext r d2" style="margin-top:18px">A coastal enclave of rare natural beauty — positioned on the quiet western shore of Lombok, where the Sumbawa Strait meets hillside serenity.</p>
+      </div>
+      <figure class="loc-map r d2" aria-label="Location map">
+        <div class="loc-map-bg">
+          <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="600" height="380" fill="#DDD5C5"/>
+            <path d="M80 80 Q160 40 280 50 Q400 60 480 120 Q540 180 520 260 Q500 320 400 340 Q300 355 200 320 Q120 290 80 220 Q50 160 80 80Z" fill="#C8BFB0" stroke="#B4B2A0" stroke-width="1.5"/>
+            <path d="M200 320 Q240 250 280 200 Q320 150 380 130 Q420 118 460 125" fill="none" stroke="#B4B2A0" stroke-width="2"/>
+            <line x1="200" y1="167" x2="368" y2="112" stroke="rgba(196,169,107,.25)" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="200" y1="167" x2="345" y2="75" stroke="rgba(196,169,107,.2)" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="40" y1="340" x2="120" y2="340" stroke="rgba(58,55,48,.25)" stroke-width="1"/>
+            <text x="40" y="335" font-family="sans-serif" font-size="7" fill="rgba(58,55,48,.4)">0</text>
+            <text x="110" y="335" font-family="sans-serif" font-size="7" fill="rgba(58,55,48,.4)">20km</text>
+            <circle cx="540" cy="60" r="16" fill="none" stroke="rgba(58,55,48,.15)" stroke-width="1"/>
+            <text x="540" y="46" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(58,55,48,.4)">N</text>
+          </svg>
+        </div>
+        <div class="mpin site" style="top:43%;left:33%"><div class="mpin-dot"></div><span class="mpin-lbl">★ Patria Paradise Villa</span></div>
+        <div class="mpin airport" style="top:29%;left:61%"><div class="mpin-dot"></div><span class="mpin-lbl">LOP Airport</span></div>
+        <div class="mpin senggigi" style="top:20%;left:57%"><div class="mpin-dot"></div><span class="mpin-lbl">Senggigi</span></div>
+      </figure>
+    </div>
+    <div class="prox-grid">
+      <div class="prox-c r"><div class="prox-d">45<span class="prox-u"> min</span></div><div class="prox-n">Lombok International Airport</div><div class="prox-note">Via coastal road · scenic drive</div></div>
+      <div class="prox-c r d1"><div class="prox-d">30<span class="prox-u"> min</span></div><div class="prox-n">Senggigi Beach & Town</div><div class="prox-note">Restaurants, shops, nightlife</div></div>
+      <div class="prox-c r d2"><div class="prox-d">90<span class="prox-u"> min</span></div><div class="prox-n">Kuta Lombok</div><div class="prox-note">Surf, boutique stays, dining</div></div>
+      <div class="prox-c r d3"><div class="prox-d">15<span class="prox-u"> min</span></div><div class="prox-n">Gili Islands Ferry</div><div class="prox-note">Daily fast boat connections</div></div>
+      <div class="prox-c r d4"><div class="prox-d">5<span class="prox-u"> min</span></div><div class="prox-n">Local Village & Markets</div><div class="prox-note">Authentic local culture</div></div>
+      <div class="prox-c r d5"><div class="prox-d">60<span class="prox-u"> min</span></div><div class="prox-n">Bali via Fast Ferry</div><div class="prox-note">Padang Bai connection</div></div>
+    </div>
+  </div>
+
+  <section class="growth-wrap">
+    <div class="growth-layout">
+      <div>
+        <span class="eyebrow r">Growth Trajectory</span>
+        <div class="rule g r d1"></div>
+        <h2 class="disp lt r d1">Lombok's <em>Moment</em></h2>
+        <p class="bodytext lt r d2" style="margin-top:18px">A decade of infrastructure investment is reaching maturity — creating the conditions for a step-change in Lombok's position in the global luxury investment landscape.</p>
+      </div>
+      <div>
+        <div class="gi r d1"><div class="gi-yr">2011</div><div class="gi-t">Lombok International Airport Opens</div><div class="gi-b">Direct connections to Singapore, Kuala Lumpur, and domestic hubs.</div></div>
+        <div class="gi r d2"><div class="gi-yr">2017</div><div class="gi-t">SEZ Mandalika Gazetted</div><div class="gi-b">Major international hospitality investment including Pullman, Club Med, and Paramount Hotel.</div></div>
+        <div class="gi r d3"><div class="gi-yr">2022</div><div class="gi-t">MotoGP Returns to Lombok</div><div class="gi-b">The Mandalika Circuit places Lombok on the global sporting and lifestyle map.</div></div>
+        <div class="gi r d4"><div class="gi-yr">2024+</div><div class="gi-t">Sekotong Emerges</div><div class="gi-b">Developer and investor attention shifts west to Sekotong's unspoiled coastline.</div></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">Patria Paradise Villa</div>
+      <div class="ft-sub">By Patria Bumi Artha · Sekotong, Lombok</div>
+      <p class="ft-blurb">A master-planned luxury coastal destination designed for long-term value, elevated living, and enduring legacy in West Lombok.</p>
+    </div>
+    <div>
+      <div class="ft-col-h">Explore</div>
+      <ul class="ft-links">
+        <li><a href="#" onclick="switchTab('overview')">Overview</a></li>
+        <li><a href="#" onclick="switchTab('villas')">Villa Types</a></li>
+        <li><a href="#" onclick="switchTab('facilities')">Facilities</a></li>
+        <li><a href="#" onclick="switchTab('gallery')">Gallery</a></li>
+        <li><a href="#" onclick="switchTab('location')">Location</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-h">Investment</div>
+      <ul class="ft-links">
+        <li><a href="patria-investment-page.html">Investment Detail</a></li>
+        <li><a href="#" onclick="gotoContact(event)">Request Brief</a></li>
+        <li><a href="#" onclick="gotoContact(event)">Founders Allocation</a></li>
+        <li><a href="#" onclick="gotoContact(event)">Private Consultation</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-h">Contact</div>
+      <ul class="ft-links">
+        <li><a href="tel:+62">WhatsApp Direct</a></li>
+        <li><a href="mailto:invest@patriaparadisevilla.com">invest@patriaparadisevilla.com</a></li>
+        <li><span>Mataram, Lombok, Indonesia</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p class="ft-copy">© 2025 Patria Bumi Artha. Investment information is for qualified investors only and does not constitute financial advice.</p>
+    <p class="ft-gold">Sekotong · Lombok · Indonesia</p>
+  </div>
+</footer>
+
+<div id="fi" aria-label="Quick enquiry"><a href="#" class="fi-btn" onclick="gotoContact(event)"><div class="fi-dot" aria-hidden="true"></div>Private Enquiry</a></div>
+
+<script>
+/* PROGRESS */
+const pf=document.getElementById('prog-f');
+window.addEventListener('scroll',()=>{
+  const h=document.body.scrollHeight-window.innerHeight;
+  pf.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+},{passive:true});
+
+/* LOADER */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const l=document.getElementById('loader');
+    l.style.opacity='0';
+    setTimeout(()=>{l.style.display='none'},800);
+  },2200);
+});
+
+/* NAV */
+const nav=document.getElementById('nav');
+let menuOpen=false;
+function updateNav(){
+  const y=window.scrollY;
+  nav.classList.toggle('sc',y>70);
+  document.getElementById('fi').classList.toggle('show',y>window.innerHeight*.55);
+}
+window.addEventListener('scroll',updateNav,{passive:true});
+updateNav();
+
+/* MENU */
+const fmenu=document.getElementById('fmenu');
+const bgr=document.getElementById('bgr');
+const mLbl=document.getElementById('mLbl');
+const mBtn=document.getElementById('mBtn');
+mBtn.addEventListener('click',()=>menuOpen?closeFM():openFM());
+function openFM(){
+  menuOpen=true;fmenu.classList.add('open');bgr.classList.add('open');
+  mLbl.textContent='Close';nav.classList.add('menu-open');
+  mBtn.setAttribute('aria-expanded','true');
+  document.body.style.overflow='hidden';
+}
+function closeFM(){
+  menuOpen=false;fmenu.classList.remove('open');bgr.classList.remove('open');
+  mLbl.textContent='Menu';nav.classList.remove('menu-open');
+  mBtn.setAttribute('aria-expanded','false');
+  document.body.style.overflow='';updateNav();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)closeFM()});
+
+/* ══ SLIDESHOW — AUTOPLAY ══ */
+const slides=document.querySelectorAll('.slide');
+const sdots=document.querySelectorAll('.sdot');
+const TOTAL_SLIDES=slides.length;
+const SLIDE_DURATION=6000; /* 6 seconds per slide */
+const caps=[
+  ["Coastal Luxury · Sekotong Bay","West Lombok, Indonesia"],
+  ["Golden Hour · Hillside Estate","Sunset View — West Lombok"],
+  ["Moonrise · Founders Estate","Sekotong Coastal Corridor"],
+  ["Tropical Paradise · Lush Coastline","Patria Paradise Villa"],
+  ["Starlit Coast · Ocean Panorama","Sekotong · Lombok"]
+];
+let cs=0, autoTimer=null, progTimer=null, isPaused=false, progStart=0;
+const spFill=document.getElementById('spFill');
+
+function renderSlide(n){
+  slides[cs].classList.remove('active');
+  sdots[cs].classList.remove('on');
+  cs=n;
+  slides[cs].classList.add('active');
+  sdots[cs].classList.add('on');
+  document.getElementById('sctr').textContent=String(cs+1).padStart(2,'0')+' / 0'+TOTAL_SLIDES;
+  document.getElementById('badgeN').textContent=String(cs+1).padStart(2,'0');
+  document.getElementById('capTitle').textContent=caps[cs][0];
+  document.getElementById('capSub').textContent=caps[cs][1];
+}
+function goSlide(n){
+  renderSlide(n);
+  restartAutoplay();
+}
+function moveSlide(d){
+  goSlide((cs+d+TOTAL_SLIDES)%TOTAL_SLIDES);
+}
+function startProgressBar(){
+  spFill.style.transition='none';
+  spFill.style.width='0%';
+  requestAnimationFrame(()=>{
+    spFill.style.transition='width '+SLIDE_DURATION+'ms linear';
+    spFill.style.width='100%';
+  });
+}
+function startAutoplay(){
+  if(isPaused)return;
+  startProgressBar();
+  autoTimer=setTimeout(()=>{
+    renderSlide((cs+1)%TOTAL_SLIDES);
+    startAutoplay();
+  },SLIDE_DURATION);
+}
+function restartAutoplay(){
+  clearTimeout(autoTimer);
+  if(!isPaused)startAutoplay();
+  else{spFill.style.transition='none';spFill.style.width='0%';}
+}
+function togglePause(){
+  isPaused=!isPaused;
+  const btn=document.getElementById('pauseBtn');
+  const icon=document.getElementById('pauseIcon');
+  const lbl=document.getElementById('pauseLbl');
+  if(isPaused){
+    clearTimeout(autoTimer);
+    spFill.style.transition='none';
+    const computed=getComputedStyle(spFill).width;
+    spFill.style.width=computed;
+    icon.textContent='▶';
+    lbl.textContent='Play';
+    btn.setAttribute('aria-label','Resume slideshow');
+  }else{
+    icon.textContent='❚❚';
+    lbl.textContent='Pause';
+    btn.setAttribute('aria-label','Pause slideshow');
+    startAutoplay();
+  }
+}
+/* pause when tab not visible (saves resources) */
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){clearTimeout(autoTimer);}
+  else if(!isPaused){startAutoplay();}
+});
+startAutoplay();
+
+/* ══ TABS ══ */
+const tabPanels=document.querySelectorAll('.panel');
+const tabBtns=document.querySelectorAll('.tab-btn');
+function switchTab(id){
+  tabPanels.forEach(p=>p.classList.remove('on'));
+  tabBtns.forEach(b=>{b.classList.remove('on');b.setAttribute('aria-selected','false')});
+  const panel=document.getElementById(id);
+  if(panel)panel.classList.add('on');
+  const idx=['overview','villas','facilities','gallery','location'].indexOf(id);
+  if(idx>=0){tabBtns[idx].classList.add('on');tabBtns[idx].setAttribute('aria-selected','true')}
+  setTimeout(triggerReveal,80);
+}
+function scrollToTabs(){
+  window.scrollTo({top:document.getElementById('tabbar').offsetTop,behavior:'smooth'});
+}
+function gotoContact(e){
+  if(e)e.preventDefault();
+  switchTab('overview');
+  setTimeout(()=>{
+    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  },150);
+}
+
+/* VILLA SWITCH */
+function switchVilla(id,btn){
+  document.querySelectorAll('.vpanel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.vsw').forEach(b=>b.classList.remove('on'));
+  const el=document.getElementById(id);if(el)el.classList.add('on');
+  if(btn)btn.classList.add('on');
+}
+
+/* GALLERY FILTER */
+function filterGal(cat,btn){
+  document.querySelectorAll('.gcat').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.querySelectorAll('.mi').forEach(m=>{
+    m.style.display=(cat==='all'||m.dataset.cat===cat)?'':'none';
+  });
+}
+
+/* REVEAL */
+function triggerReveal(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}});
+  },{threshold:.08,rootMargin:'0px 0px -24px 0px'});
+  document.querySelectorAll('.r:not(.v)').forEach(r=>io.observe(r));
+}
+triggerReveal();
+
+/* FORM */
+function handleForm(){
+  const v=document.getElementById('fname').value.trim();
+  if(!v){document.getElementById('fname').focus();return}
+  const btn=document.getElementById('fsub');
+  btn.textContent='Submitting…';btn.style.background='#3A3730';btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='Request received — our team will be in touch within 24 hours';
+    btn.style.background='#1C1C1A';btn.style.letterSpacing='.1em';
+  },1400);
+}
+</script>
+</body>
+</html>
