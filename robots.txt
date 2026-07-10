@@ -1,0 +1,11 @@
+# Ganti "https://www.patriaparadisevilla.com/" di bawah dengan domain asli kamu.
+
+User-agent: *
+Allow: /
+
+# Kalau nanti CMS admin (Decap CMS / sejenisnya) sudah dipasang di /admin,
+# baris ini mencegah halaman admin ikut ter-index Google (bukan soal keamanan,
+# cuma supaya tidak muncul di hasil pencarian publik):
+Disallow: /admin
+
+Sitemap: https://www.patriaparadisevilla.com/sitemap.xml

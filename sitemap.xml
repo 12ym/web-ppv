@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CATATAN:
+  1. Ganti "https://www.patriaparadisevilla.com/" di bawah dengan domain asli kamu.
+  2. Situs ini saat ini single halaman (semua "Overview/Villas/Facilities/Gallery/Location"
+     adalah tab di dalam 1 URL yang sama, bukan halaman terpisah), jadi sitemap ini hanya
+     berisi 1 entri. Kalau nanti bagian-bagian itu dipisah jadi URL sendiri (misalnya
+     /villas, /gallery), tambahkan <url> baru untuk masing-masing.
+  3. Update "lastmod" setiap kali ada perubahan konten signifikan di halaman.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.patriaparadisevilla.com/</loc>
+    <lastmod>2026-07-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
